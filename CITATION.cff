@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "Please cite the accompanying preprint using the preferred citation."
 type: software
 title: "Periodic trajectories in convex Riemannian billiards: analytic rigidity and Gevrey examples"
-version: "v1.0.0"
+version: "1.1.0"
 date-released: "2026-12-19"
 authors:
   - family-names: Peng
@@ -37,8 +37,9 @@ preferred-citation:
   year: 2026
   month: 12
   date-published: "2026-12-19"
-  version: "v1.0.0"
-  notes: "Preprint."
+  version: "1.1.0"
+  doi: "10.5281/zenodo.25393941"
+  notes: "Preprint. The Zenodo concept DOI covers all versions; specify version 1.1.0 when citing this revision."
 references:
   - type: unpublished
     title: "Open sets of periodic billiard trajectories on negatively curved surfaces"
@@ -48,5 +49,6 @@ references:
       - family-names: Wu
         given-names: Peiwei
     year: 2026
-    doi: "10.5281/zenodo.25391226"
-    notes: "Related surface preprint, Zenodo Concept DOI."
+    version: "1.1.0"
+    doi: "10.5281/zenodo.25392937"
+    notes: "Related surface preprint, version-specific Zenodo DOI."

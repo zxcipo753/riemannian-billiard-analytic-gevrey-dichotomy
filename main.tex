@@ -60,12 +60,11 @@ dimension.
 
 The measure of periodic rays enters the second-term problem for the
 spectral counting function \cite{Ivrii}. We study the dynamical question
-for Riemannian billiards, allowing the metric to vary. Already on surfaces,
-negative curvature alone, even pinched close to $-1$, allows open sets of
-periodic rays with both metric and boundary analytic \cite{PW}. Here we
-ask what happens if the boundary must also be convex. With that constraint
-the regularity of the boundary matters even when the metric is kept in
-the analytic class.
+for Riemannian billiards, allowing the metric to vary. On surfaces, Peng
+and Wu \cite[Theorem~1]{PW} construct fully analytic examples with $K<0$,
+an open set of least period $q$ and $\sup|K+1|<14/q^2$ for each $q\ge3$.
+What happens if the boundary must also be convex? With that constraint
+the regularity of the boundary matters even when the metric stays analytic.
 
 Let $M$ be compact of dimension $d\ge2$, with smooth Riemannian metric
 $g$ and smooth boundary. Put $k=d-1$. With $\nu$ the outward unit normal,
@@ -153,41 +152,73 @@ Riemannian $d$-manifold with analytic boundary.
 \end{result}
 
 \paragraph{Relation to earlier work.}
-Novitskii and Safarov \cite[Theorem 4.5 and Corollary 4.6]{NS} studied
-periodic and absolutely periodic points of quasianalytic Hamiltonian
-billiards, building on the analytic theory of Safarov and Vassiliev
-\cite{SV}. Their corollary already covers strict analytic convexity
-without nontrapping. In fact, on a connected weakly convex table it
-applies when $\II$ is not identically zero. For the homogeneous geodesic
-Hamiltonian $|p|_g$ the normal-momentum minimum is nondegenerate for
-nonzero tangential covector, and their Hamiltonian boundary curvature
-on tangent unit states is $\II(\xi,\xi)$: the second derivative of inward
-distance is its negative. A positive-volume periodic set in the section
-would give positive volume in a transverse flow box. We give a direct
-section proof, including a Jacobi-field argument for the remaining
-totally geodesic case under $K\le0$. It handles infinite-order contact
-without assuming global existence of all iterates of the billiard map.
+Novitskii and Safarov \cite[Definitions 3.4, 3.6 and Theorem 4.5]{NS}
+extend the analytic theory of Safarov and Vassiliev \cite{SV}. In the
+case of nonempty boundary, take a compact connected manifold and a
+positive Hamiltonian off the zero section, positively homogeneous of
+degree one in the momentum.
+The manifold with boundary and the Hamiltonian must belong to the same
+quasianalytic Carleman class of \cite[Section~1]{NS}. Convexity there
+requires strong simple reflection (for each nonzero tangential covector,
+exactly one local minimum in the normal momentum, nondegenerate) and nonnegative
+Hamiltonian boundary curvature. Under these hypotheses one absolutely
+periodic orbit (the time-$T$ map agrees with the identity to infinite
+order) with $\ell$ reflections forces all orbits to have period $T$ with
+$\ell$ reflections. If the boundary curvature is not identically zero,
+\cite[Corollary 4.6]{NS} gives measure zero for the periodic points in
+the interior unit cosphere bundle.
 
-On the other side of the regularity question, \cite[Theorem 4.8]{NS}
-gives nonquasianalytic examples with vanishing boundary curvature and
-positive-measure periodic sets. In Theorem~\ref{thm:B} we require strict
-boundary convexity, keep the metric analytic and control every sectional
-curvature. Only the completion of the boundary loses analyticity.
+Indeed, for analytic Riemannian data the homogeneous Hamiltonian in
+boundary normal coordinates is $|p|_g=\sqrt{|\eta|^2+p_\nu^2}$ at the
+wall. For $\eta\ne0$ the minimum at $p_\nu=0$ has second derivative
+$1/|\eta|$. On a tangent unit velocity $\xi$ the Hamiltonian boundary
+curvature is $\II(\xi,\xi)$, the negative of the inward-distance
+acceleration. A positive-measure periodic set in the section would sweep
+out positive volume in a transverse flow box. Thus the corollary covers
+each weakly convex component with $\II\not\equiv0$, in particular the
+strict case, without nontrapping or a sign condition on $K$. Our direct
+section proof also treats totally geodesic walls under $K\le0$ by a
+Jacobi-field argument.
 
-The surface examples of Peng and Wu \cite{PW} concern a different
-boundary geometry: by Theorem~\ref{thm:A} a fully analytic example in
-negative curvature must have a negative direction of $\II$ somewhere.
-We develop the separated approach in arbitrary dimension; no result
-from the surface construction is needed in the proofs. For the wider
-theory of integrable Liouville billiards see Popov and Topalov \cite{PT}.
-Here the issue is not just integrability. We must obtain the \emph{same
-rational translation} on a full family of tori while controlling the
-curvature of planes mixing different oscillators. A Riemannian product
-would have flat mixed planes.
+For each nonquasianalytic class in that scale, \cite[Theorem 4.8]{NS}
+gives a Riemannian billiard in the class with zero boundary curvature:
+both the absolutely periodic set for some fixed $(T,\ell)$ and the
+nonperiodic set have positive measure. Theorem~\ref{thm:B} instead keeps
+the metric analytic and makes the boundary strictly convex. Only the
+completion of the two caps loses analyticity.
+
+\paragraph{The surface construction.}
+The two reflecting walls, Liouville separation and the prescription of
+a well width by Abel inversion already occur in \cite[Sections~2--4]{PW}.
+Writing $N$ for the integer called $k$ there, one transverse
+half-oscillation takes exactly $N$ crossings in
+separated time throughout an interval of separation constants. This
+gives a common length and least period $2N$ on an open annulus for the
+even-period construction. In fact, when $d=2$, put $G=w-a_1$ and
+$V=t_1-a_1$. Our metric \eqref{eq:metric} is $(G-V)(dx_1^2+dy^2)$,
+and \eqref{eq:I} and \eqref{eq:width} give the same width law as in
+\cite[Section~2]{PW}:
+\[
+ \frac{\dd}{\dd r}\bigl(2X_1(a_1+r)\bigr)
+   =\frac{N}{\pi\sqrt r}\int_{-h}^h\frac{\sqrt{G(y)}}{G(y)-r}\dd y,
+ \qquad 0<r<1-a_1 .
+\]
+The profiles and the completion differ. The construction in \cite{PW}
+excises an analytic disk from a cylinder; the resulting negatively curved
+surface must have a negative direction of $\II$ somewhere by
+Theorem~\ref{thm:A}. Here the table itself is a strictly convex,
+nontrapping disk when $d=2$.
+For several oscillators we must obtain the same rational translation
+on a full family of tori while matching a hyperbolic two-jet to control
+mixed planes. A product would have flat mixed planes. For integrable
+Liouville billiards more generally see Popov and Topalov \cite{PT}.
+Neither preprint is used in our proofs.
 
 \paragraph{Scope.}
 The dichotomy concerns strict convexity in the Gevrey scale with analytic
-ambient metric. Theorem~\ref{thm:B} is not a counterexample for a fully
+ambient metric. The metric varies with $N$, the tables shrink, and we
+claim no uniform lower bound on the size of the periodic set.
+Theorem~\ref{thm:B} is not a counterexample for a fully
 analytic table, nor for Euclidean billiards. Theorem~\ref{thm:C} concerns
 this cap metric only. We do not decide whether other compact fully
 analytic, nonconvex examples in negative curvature exist in dimensions
@@ -529,8 +560,9 @@ Also $\pi r_i=2iS$ and
 \]
 This is jointly analytic near the limiting nodes, as is clear by expanding
 the denominator locally. In \eqref{eq:regular} the sign of $A_i$ is
-fixed near its corresponding node. All inverse derivatives at zero are
-therefore finite and positive for the signed maps, including at $S=0$.
+fixed near its corresponding node. The first derivatives of the inverse
+signed maps at zero are therefore finite and positive, including at $S=0$.
+Their even derivatives at zero vanish by oddness.
 The analytic implicit function theorem with parameter gives a common
 physical neighborhood, which we shrink so that $s_1<\cdots<s_d$ with
 uniform gaps and $t_i<a_{i+1}$. The metric is uniformly elliptic there;
@@ -793,8 +825,8 @@ formula
 \begin{equation}\label{eq:interpolate}
   P(z)=\sum_{i=1}^d P(s_i)\frac{\prod_{j\ne i}(z-s_j)}{\Delta_i}
 \end{equation}
-shows that its leading coefficient (of $z^k$) is $2H$. On the unit shell
-we seek monic polynomials of the form
+shows that the coefficient of $z^k$ is $2H$. At unit speed, $2H=1$
+(so $H=1/2$), and we seek monic polynomials of the form
 \begin{equation}\label{eq:sep}
  P(z)=\prod_{i=1}^k(z-b_i),\qquad a_i<b_i<a_{i+1},\qquad
                  p_i^2=\sigma_i P(s_i)\quad(1\le i\le d).
@@ -1010,8 +1042,8 @@ The interpolation coefficients vary smoothly with these coordinates.
 Requiring simple ordered roots in the strict intervals \eqref{eq:sep}
 and requiring \eqref{eq:fit} are open conditions. They are attained:
 choose admissible $b_i$, take $x=0$ and $p_i^2=\sigma_iP(a_i)>0$ for
-$i\le k$. Interpolation with $p_d=\sqrt{P(w(-h))}>0$ gives unit energy,
-so these are indeed allowed free coordinates. Every state in this open
+$i\le k$. Interpolation with $p_d=\sqrt{P(w(-h))}>0$ gives unit speed,
+$2H=1$, so these are indeed allowed free coordinates. Every state in this open
 set obeys the confinement and return arguments. The corresponding upper
 cap set may be included as well. Flowing for a short positive interval
 also gives an open set of interior unit states by transversality. Together
@@ -1328,7 +1360,19 @@ The separate tensor routine differentiates the products $G_i$ twice
 and builds the entire curvature matrix without imposing diagonality.
 It compares the matrix to \eqref{eq:defect}, checks the hyperbolic
 reference and the central axis, and restricts the boundary Hessian to
-a metric-orthonormal tangent basis. A separate quadrature uses
+a metric-orthonormal tangent basis. Each spectrum is checked for its
+expected size and for finiteness before taking extrema.
+
+At $z=1.01$ the cutoff in \eqref{eq:cut} for $s=2$ is about
+$3.51\times10^{-52}$. In double precision $1-\chi(z)$ rounds to one,
+so this sample does not resolve the height loss. We check the cutoff
+itself by setting $b=z-1$ and substituting $v=1/(u-1)-1/b$:
+\[
+ \frac{\chi(1+b)}{b^4\exp(-1/b)}
+   =\int_0^\infty \frac{v\exp(-v)}{(1+bv)^3}\dd v .
+\]
+
+For the actions a separate quadrature uses
 $t=a_i+(b_i-a_i)\sin^2\varphi$ in \eqref{eq:Jchange} to remove both
 endpoint singularities. For example, with
 $P_i(t)=\prod_{j\ne i}(t-b_j)$ the differentiated integral is
@@ -1336,8 +1380,17 @@ $P_i(t)=\prod_{j\ne i}(t-b_j)$ the differentiated integral is
  \partial_{c_\ell}J_i=\frac{\sigma_i}{\pi r_i}
    \int_0^{\pi/2}\frac{I(t)t^\ell}{\sqrt{|A_i(t)P_i(t)|}}\dd\varphi .
 \]
-The code tests \eqref{eq:identity}, its gradient and the windings obtained
-by solving the period-column system, rather than assigning the windings.
+At the quadrature nodes we compare the implemented $dv_i/dx_i$ with
+$\pi r_i\sqrt{|A_i(t)|}/I(t)$ from \eqref{eq:regular}. Write
+$M=[\nabla_c J_i]_{i=1}^k$ for the matrix of columns, $g=\nabla_c J_y$
+and $r=(r_i)_{i=1}^k$. The code tests \eqref{eq:identity} and its
+gradient, then solves $2MD=-g$ for the one-flight displacement in
+period coordinates. Since
+\[
+  2ND-Nr=-NM^{-1}(g+Mr),
+\]
+the winding residual tests the same analytic quadratures as the gradient.
+It is not a measurement of turns in an integrated trajectory.
 
 Finally, for $d=3$, $N=128$ the script integrates $19$ initial states
 through $256$ reflections each. In physical momenta Hamilton's equations
@@ -1347,16 +1400,25 @@ read
  \dot p_i=\frac{s_i'}2\sum_{j\ne i}
                 \frac{p_i^2/G_i+p_j^2/G_j}{s_i-s_j} .
 \]
-The solver uses the signed positions $(v_1,v_2,u)$ and evolves the
-physical positions as additional variables. It locates the opposite
-wall by an event at $u=\pm S$ and flips only $p_d$. Energy, roots,
-angles and flight times are not reset. The diagnostics compare every
-earlier hit with the initial state, recover the full quadratic interpolant
-without forcing it to be monic, and compare elapsed time with
-\eqref{eq:length}. A repeat with smaller steps and a separate run with
-the first transverse rate changed by one percent test sensitivity.
-These are floating-point checks, not proofs of a return or its least
-period. The latter follow from \eqref{eq:displace} and the lattice lemma.
+The solver evolves signed positions $(v_1,v_2,u)$ as well as physical
+positions. It detects the opposite cap at $u=\pm S$, not the full level
+set \eqref{eq:body}, and flips only $p_d$. The maximum of $|x|/h$ is
+sampled at solver nodes, not bounded between them by the integrator.
+At those nodes we check $2H$ against one, recover the roots without
+forcing the interpolant to be monic, and unwrap the arguments of
+$v_i-\mathrm{i}p_i$ to estimate the two turn counts, predicted to be
+$(1,2)$. At every impact we also recompute each $x_i$ from $v_i$ by
+\eqref{eq:regular} and compare it with the integrated position.
+
+We compute Euclidean distances to the launch in all nine variables
+(including redundant positions) at every hit and in the four independent
+lower-section coordinates $(x_1,x_2,p_1,p_2)$ at even hits. For each
+distance we report the final value and the minimum over earlier
+positive hits. We compare elapsed time with \eqref{eq:length} and repeat
+the first launch with smaller steps and, separately, with the first
+transverse rate increased by one percent. These floating-point checks
+do not prove confinement, return or least period; the proofs are in
+Section~\ref{sec:sync}.
 
 \paragraph{Author contributions and use of AI.} Qian Peng and Peiwei Wu conceived the project, designed the research strategy, and supervised the verification and manuscript preparation. Large language models (Antigravity) were used as research assistants for proof exploration, computational verification scripts, and LaTeX drafting; all mathematical arguments and final claims were reviewed and verified by the authors.
 
@@ -1375,12 +1437,13 @@ operator on manifolds with boundary,
 \bibitem{NS}
 M. Novitskii and Yu. Safarov,
 Periodic points of quasianalytic Hamiltonian billiards,
-preprint (2001), \href{https://arxiv.org/abs/math/0110134}{\texttt{arXiv:math/0110134}}.
+preprint (12 October 2001),
+\href{https://arxiv.org/abs/math/0110134v1}{\texttt{arXiv:math/0110134}}.
 
 \bibitem{PW}
 Q. Peng and P. Wu,
 Open sets of periodic billiard trajectories on negatively curved surfaces,
-Zenodo preprint (2026), concept \doi{10.5281/zenodo.25391226}.
+Zenodo preprint (2026), \doi{10.5281/zenodo.25392937}.
 
 \bibitem{PT}
 G. Popov and P. Topalov,

@@ -6,7 +6,7 @@ checks use floating point. The preprint's appendix derives the bounds.
 
 from fractions import Fraction
 from itertools import combinations, product
-from math import atan, atanh, ceil, pi, prod, sqrt, tan
+from math import atan, atanh, ceil, exp, pi, prod, sqrt, tan
 
 import numpy as np
 from scipy.integrate import quad, solve_ivp
@@ -235,6 +235,20 @@ def cutoff(radius2):
             excess * expn(2, argument), np.exp(-argument))
 
 
+def audit_cutoff():
+    """Check chi itself after scaling out the flat exponential, not the rounded height."""
+    radius2 = 1.01
+    excess = radius2 - 1
+    value = cutoff(radius2)[0]
+    scaled = value / (excess**4 * exp(-1 / excess))
+    reference = quad(lambda shift: shift * exp(-shift) / (1 + excess * shift)**3,
+                     0, np.inf, epsabs=1e-14, epsrel=1e-13)[0]
+    error = abs(scaled / reference - 1)
+    require(error < 1e-11, 'scaled cutoff mismatch')
+    print(f'z={radius2}: chi={value:.6g}, scaled relative error={error:.3g}; '
+          '1-chi rounds to 1, so the height loss is unresolved.')
+
+
 def sample_points(dim):
     random = np.random.default_rng(3201 + dim)
     axis = np.zeros(dim - 1)
@@ -266,10 +280,19 @@ def principal_curvatures(point, height, metric, gamma):
     return np.linalg.eigvalsh(tangent @ hess @ tangent.T) / np.linalg.norm(normal)
 
 
+def finite_spectrum(values, size, name):
+    values = np.asarray(values)
+    require(size > 0 and values.shape == (size,) and np.all(np.isfinite(values)),
+            f'incomplete or nonfinite {name}')
+    return values
+
+
 def audit_geometry(dim, order):
     bound, connection, schur = certify_box(dim, order)
     table = Table(dim, order)
-    defect = calibration = central = off_diagonal = 0.
+    pair_count = dim * (dim - 1) // 2
+    defect = calibration = off_diagonal = 0.
+    central = -float('inf')
     minimum_ii = escape = float('inf')
     smallest, largest = float('inf'), -float('inf')
     for scaled, boundary in sample_points(dim):
@@ -281,10 +304,12 @@ def audit_geometry(dim, order):
         metric, gamma, operator = tensor(*jets)
         predicted = comparison_defect(metric, jets, reference_jets)
         require(np.max(abs(operator - reference - predicted)) < 5e-11, 'Lamé comparison mismatch')
-        calibration = max(calibration, max(abs(np.linalg.eigvalsh(reference) + 1)))
-        spectrum = np.linalg.eigvalsh(operator)
-        smallest, largest = min(smallest, spectrum[0]), max(largest, spectrum[-1])
-        error = max(abs(spectrum + 1))
+        reference_spectrum = finite_spectrum(np.linalg.eigvalsh(reference), pair_count,
+                                             'reference spectrum')
+        spectrum = finite_spectrum(np.linalg.eigvalsh(operator), pair_count, 'curvature spectrum')
+        calibration = max(calibration, np.max(abs(reference_spectrum + 1)))
+        smallest, largest = min(smallest, np.min(spectrum)), max(largest, np.max(spectrum))
+        error = np.max(abs(spectrum + 1))
         defect = max(defect, error)
         off_diagonal = max(off_diagonal, np.max(abs(operator - np.diag(np.diag(operator)))))
         if not np.any(point[:-1]):
@@ -294,9 +319,14 @@ def audit_geometry(dim, order):
             index = list(combinations(range(dim), 2)).index(pair)
             require(operator[index, index] < -1 - 1e-9, 'wrong slice variation sign')
         hess = 2 * (np.eye(dim) - np.einsum('m,mij->ij', point, gamma))
-        escape = min(escape, np.linalg.eigvalsh(hess)[0])
+        hessian = finite_spectrum(np.linalg.eigvalsh(hess), dim, 'escape Hessian spectrum')
+        escape = min(escape, np.min(hessian))
         if boundary:
-            minimum_ii = min(minimum_ii, min(principal_curvatures(point, table.height, metric, gamma)))
+            principal = principal_curvatures(point, table.height, metric, gamma)
+            principal = finite_spectrum(principal, dim - 1, 'principal curvatures')
+            minimum_ii = min(minimum_ii, np.min(principal))
+    extrema = [smallest, largest, defect, calibration, central, off_diagonal, escape, minimum_ii]
+    require(np.all(np.isfinite(extrema)), 'empty sample or nonfinite geometry extrema')
     require(max(calibration, central, off_diagonal) < 5e-11, 'tensor calibration failed')
     require(smallest < -1 - 1e-8 and defect < float(bound), 'nonconstancy or enclosure failed')
     require(minimum_ii > 0 and escape > 0, 'sampled convexity failed')
@@ -309,7 +339,7 @@ def audit_geometry(dim, order):
 
 
 def audit_actions(dim, order):
-    """Quadrature of actions and coefficient derivatives, independent of flight integration."""
+    """Check analytic quadratures; the winding solve reuses the gradient matrix."""
     table = Table(dim, order)
     roots = table.roots
     count = dim - 1
@@ -346,7 +376,12 @@ def audit_actions(dim, order):
             value = root + (turn - root) * np.sin(angle)**2
             base = abs(factors(value, roots, index))
             shifted = abs(factors(value, turns, index))
-            measure = weights * transform(value) / (4 * rates[index])
+            integral = transform(value)
+            clocks = np.array([table.clock(index, sample) for sample in value])
+            clock_rates = clocks * integral / (pi * np.sqrt(base))
+            require(np.allclose(clock_rates, rates[index], rtol=1e-12, atol=0),
+                    'transverse clock rate mismatch')
+            measure = weights * integral / (4 * rates[index])
             half_action = 2 * (turn - root) * np.dot(measure, np.cos(angle)**2 * np.sqrt(shifted / base))
             action += rates[index] * half_action
             sign = (-1)**(count - index)
@@ -358,7 +393,7 @@ def audit_actions(dim, order):
         maximum = np.maximum(maximum, residuals)
     require(np.all(maximum < [1e-12, 1e-10, 1e-8]), 'action, gradient or winding mismatch')
     print(f'd={dim} N={order}: action error={maximum[0]:.3g}, gradient error={maximum[1]:.3g}, '
-          f'winding error={maximum[2]:.3g}')
+          f'quadrature winding error={maximum[2]:.3g}')
 
 
 def launch(table, parameters):
@@ -403,13 +438,14 @@ def flow(table):
 
 
 def diagnostics(table, nodes):
-    """Interpolate the entire quadratic from all three momenta, without forcing monicity."""
+    """Check unit speed (2H = 1), the unforced quadratic and turns sampled at solver nodes."""
+    require(np.all(np.isfinite(nodes)), 'nonfinite solver node')
     values = np.column_stack((nodes[:, :2]**2 + table.roots, 1 / (1 - nodes[:, 2]**2)))
     val1, val2, val3 = values.T
     weights = np.column_stack(((val2 - val1) * (val3 - val1), (val2 - val1) * (val3 - val2),
                                (val3 - val1) * (val3 - val2)))
     momenta2 = nodes[:, 3:6]**2
-    energy = np.sum(momenta2 / weights, axis=1)
+    two_h = np.sum(momenta2 / weights, axis=1)
     vandermonde = np.stack((np.ones_like(values), values, values**2), axis=2)
     rhs = momenta2 * [1, -1, 1]
     constant, linear, leading = np.linalg.solve(vandermonde, rhs[:, :, None])[:, :, 0].T
@@ -418,12 +454,17 @@ def diagnostics(table, nodes):
                              (-linear + discriminant) / (2 * leading)))
     offsets = (roots[0] - table.roots) / table.height**2
     require(np.all((offsets > .001) & (offsets < .012)), 'launch outside open box')
-    return dict(energy=np.max(abs(energy - 1)), roots=np.max(abs(roots - roots[0])),
+    phases = np.unwrap(np.arctan2(-nodes[:, 3:5], nodes[:, :2]), axis=0)
+    require(np.max(abs(np.diff(phases, axis=0))) < pi / 2, 'coarse phase sampling')
+    turns = (phases[-1] - phases[0]) / (2 * pi)
+    return dict(two_h_drift=np.max(abs(two_h - 1)), roots=np.max(abs(roots - roots[0])),
+                sampled_turn_error=np.max(abs(turns - [1, 2])),
                 radial=np.max(np.linalg.norm(nodes[:, 6:8], axis=1)) / table.height,
                 incidence=np.min(abs(nodes[:, 5]) / np.sqrt(weights[:, 2])))
 
 
 def trace(table, parameters, refined=False):
+    """Locate alternating cap events, not intersections with the entire boundary."""
     initial = launch(table, parameters)
     state = initial.copy()
     rhs = flow(table)
@@ -449,12 +490,21 @@ def trace(table, parameters, refined=False):
         hits.append(state)
     report = diagnostics(table, np.concatenate(nodes))
     walls = np.array(hits)
+    reconstructed = np.array([[table.physical(axis, hit[axis]) for axis in range(2)]
+                              for hit in walls])
     distances = np.linalg.norm(walls - initial, axis=1)
-    report.update(closure=distances[-1], earlier=min(distances[:-1]),
+    lower = walls[1::2]
+    require(np.all(walls[::2, 2] > 0) and np.all(lower[:, 2] < 0), 'wrong cap sequence')
+    section = [6, 7, 3, 4]
+    section_distances = np.linalg.norm(lower[:, section] - initial[section], axis=1)
+    report.update(closure=distances[-1], earlier=np.min(distances[:-1]),
+                  section_closure=section_distances[-1], section_earlier=np.min(section_distances[:-1]),
+                  x_error=np.max(abs(walls[:, 6:8] - reconstructed)),
                   length=abs(elapsed - 4 * table.order * atanh(table.angle)),
                   wall=np.max(abs(walls[:, 8] - table.height * np.sign(walls[:, 2]))))
     require(np.all(np.isfinite(list(report.values()))), 'nonfinite trace')
-    require(report['energy'] < 1e-9 and report['roots'] < 1e-8, 'invariant drift')
+    require(report['two_h_drift'] < 1e-9 and report['roots'] < 1e-8, 'invariant drift')
+    require(report['x_error'] < 1e-10, 'signed and physical transverse positions disagree at hits')
     require(report['incidence'] > .9 and report['radial'] < 1 and report['wall'] < 1e-10,
             'trace not on regular wall patches')
     return report
@@ -468,19 +518,32 @@ def audit_returns(order):
     refined = trace(table, seeds[0], refined=True)
     print(f'd=3: {len(seeds)} launches, {2 * order} impacts each, '
           f'expected length={4 * order * atanh(table.angle):.14f}')
-    for name in ('energy', 'roots', 'closure', 'length', 'wall', 'radial', 'earlier', 'incidence'):
-        reducer = min if name in ('earlier', 'incidence') else max
-        print(f'  {reducer.__name__} {name}: {reducer(item[name] for item in reports):.6g}')
+    labels = {
+        'two_h_drift': '2H drift', 'roots': 'root drift', 'sampled_turn_error': 'sampled turn error',
+        'radial': 'radius/h at solver nodes', 'incidence': 'absolute normal speed at solver nodes',
+        'closure': 'final nine-variable distance', 'earlier': 'earlier nine-variable distance',
+        'section_closure': 'final lower-section distance',
+        'section_earlier': 'earlier lower-section distance',
+        'x_error': 'transverse position mismatch at hits',
+        'length': 'length error', 'wall': 'cap height error',
+    }
+    for name, label in labels.items():
+        reducer = min if name in ('earlier', 'section_earlier', 'incidence') else max
+        print(f'  {reducer.__name__} {label}: {reducer(item[name] for item in reports):.6g}')
     for item in reports + [refined]:
-        require(item['closure'] < 1e-7 and item['length'] < 1e-9, 'return failed')
-        require(item['earlier'] > 1e-6, 'possible shorter return')
+        require(item['sampled_turn_error'] < 1e-8, 'sampled turns differ from (1, 2)')
+        require(max(item['closure'], item['section_closure']) < 1e-7 and item['length'] < 1e-9,
+                'return failed')
+        require(min(item['earlier'], item['section_earlier']) > 1e-6, 'possible shorter return')
     control = trace(Table(3, order, detune=1.01), seeds[0])
-    print(f"  closure seed 1: {reports[0]['closure']:.4g}, refined: {refined['closure']:.4g}, "
-          f"1% detuned: {control['closure']:.4g}")
-    require(control['closure'] > 1e-5, 'negative control failed to distinguish nonreturn')
+    print(f"  lower section seed 1: {reports[0]['section_closure']:.4g}, "
+          f"refined: {refined['section_closure']:.4g}, 1% detuned: {control['section_closure']:.4g}")
+    require(min(control['closure'], control['section_closure']) > 1e-5,
+            'negative control failed to distinguish nonreturn')
 
 
 def main():
+    audit_cutoff()
     for dim in (2, 3, 4):
         defects = []
         for order in (128, 256, 512):
