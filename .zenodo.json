@@ -1,0 +1,38 @@
+{
+  "title": "Periodic trajectories in convex Riemannian billiards: analytic rigidity and Gevrey examples",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "publication_date": "2026-12-19",
+  "version": "v1.0.0",
+  "language": "eng",
+  "creators": [
+    {
+      "name": "Peng, Qian",
+      "orcid": "0009-0009-2486-2485"
+    },
+    {
+      "name": "Wu, Peiwei",
+      "orcid": "0009-0008-3096-1669"
+    }
+  ],
+  "description": "<p>We study regular periodic trajectories of convex Riemannian billiards in every dimension d &ge; 2. For analytic metric and analytic boundary, we give a direct measure-zero proof under strict convexity with no curvature sign restriction, and prove the conclusion under weak convexity in nonpositive sectional curvature. No nontrapping hypothesis is required.</p><p>For each prescribed Gevrey order s &gt; 1 and all sufficiently large integers N, we construct strictly convex nontrapping balls with analytic ambient metric, nonanalytic Gevrey boundary and a nonempty open set of least period 2N. The nonconstant sectional curvature approaches &minus;1 uniformly at rate O(N<sup>&minus;2</sup>) for fixed dimension. The proof uses an exact action identity for coupled separated motions.</p><p>In dimensions d &ge; 3, the induced metric of the specific reflecting cap cannot embed isometrically into a compact boundaryless analytic Riemannian manifold of dimension d &minus; 1. This does not settle the fully analytic nonconvex problem. The preprint includes a finite-parameter appendix and a standalone verification script.</p>",
+  "notes": "Corresponding author: Qian Peng (qianpeng@student.unimelb.edu.au).",
+  "keywords": [
+    "Riemannian billiards",
+    "periodic trajectories",
+    "geodesic convexity",
+    "Gevrey regularity",
+    "sectional curvature",
+    "integrable systems"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.25391226",
+      "scheme": "doi",
+      "relation": "cites",
+      "resource_type": "publication-preprint"
+    }
+  ],
+  "access_right": "open",
+  "license": "cc-by-4.0"
+}

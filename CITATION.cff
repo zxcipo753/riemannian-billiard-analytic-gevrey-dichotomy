@@ -1,0 +1,52 @@
+cff-version: 1.2.0
+message: "Please cite the accompanying preprint using the preferred citation."
+type: software
+title: "Periodic trajectories in convex Riemannian billiards: analytic rigidity and Gevrey examples"
+version: "v1.0.0"
+date-released: "2026-12-19"
+authors:
+  - family-names: Peng
+    given-names: Qian
+    email: qianpeng@student.unimelb.edu.au
+    orcid: "https://orcid.org/0009-0009-2486-2485"
+  - family-names: Wu
+    given-names: Peiwei
+    orcid: "https://orcid.org/0009-0008-3096-1669"
+contact:
+  - family-names: Peng
+    given-names: Qian
+    email: qianpeng@student.unimelb.edu.au
+keywords:
+  - Riemannian billiards
+  - periodic trajectories
+  - geodesic convexity
+  - Gevrey regularity
+  - sectional curvature
+  - integrable systems
+preferred-citation:
+  type: unpublished
+  title: "Periodic trajectories in convex Riemannian billiards: analytic rigidity and Gevrey examples"
+  authors:
+    - family-names: Peng
+      given-names: Qian
+      email: qianpeng@student.unimelb.edu.au
+      orcid: "https://orcid.org/0009-0009-2486-2485"
+    - family-names: Wu
+      given-names: Peiwei
+      orcid: "https://orcid.org/0009-0008-3096-1669"
+  year: 2026
+  month: 12
+  date-published: "2026-12-19"
+  version: "v1.0.0"
+  notes: "Preprint."
+references:
+  - type: unpublished
+    title: "Open sets of periodic billiard trajectories on negatively curved surfaces"
+    authors:
+      - family-names: Peng
+        given-names: Qian
+      - family-names: Wu
+        given-names: Peiwei
+    year: 2026
+    doi: "10.5281/zenodo.25391226"
+    notes: "Related surface preprint, Zenodo Concept DOI."
