@@ -1,56 +1,50 @@
 # Periodic trajectories in convex Riemannian billiards: analytic rigidity and Gevrey examples
 
-**Qian Peng** (corresponding author, `qianpeng@student.unimelb.edu.au`) and **Peiwei Wu**  
-December 19, 2026 · **Version 1.1.0**
+Qian Peng (corresponding author, [qianpeng@student.unimelb.edu.au](mailto:qianpeng@student.unimelb.edu.au)) and Peiwei Wu  
+December 19, 2026; expanded December 26, 2026
 
-The preprint studies regular periodic states in the open unit coball bundle of the boundary, with canonical symplectic volume. Convexity refers to the second fundamental form with the outward normal. Nontrapping refers to geodesics before reflection.
+[Paper](main.pdf) · [LaTeX source](main.tex) · [Companion script](verify.py) · [License](LICENSE)
 
-## Results and scope
+[Zenodo archive of the original text](https://doi.org/10.5281/zenodo.25395041). The expanded results below are in the accompanying manuscript.
 
-- **Theorem A (Section 2).** With both metric and boundary real analytic, the periodic set has measure zero under strict convexity, without a curvature sign restriction, or under weak convexity in nonpositive sectional curvature. Neither statement requires nontrapping. The direct proof includes totally geodesic walls. The flow statement is separate, in Corollary 2.3.
-- **Theorem B (Sections 3–6).** For every fixed dimension `d ≥ 2`, prescribed Gevrey order `s > 1` and all sufficiently large `N`, a strictly convex nontrapping ball has a nonempty open set of least period `2N`. Its ambient metric is analytic with nonconstant sectional curvature uniformly within `O_d(N⁻²)` of `−1`. Its boundary is smooth and Gevrey, **not analytic**.
-- **Theorem C (Section 7).** For `d ≥ 3`, the induced metric of the specified reflecting cap has no isometric embedding into a closed real-analytic Riemannian manifold of dimension `d − 1`. This concerns the particular cap, not every possible construction.
+## Results
 
-The metric varies with `N`, the tables shrink, and there is no claim of a uniform lower bound on the volume of the periodic set. The examples do not give a fully analytic negatively curved counterexample. The nonconvex fully analytic problem in dimensions at least three is not decided here.
+The collision space is the open unit coball bundle of the boundary. A regular flight has positive finite length, lies in the interior between impacts and ends transversely. The period counts flights. Strict convexity means positivity of the second fundamental form for the outward normal.
 
-Section 1 compares two preprints, neither needed for the proofs. For analytic Riemannian data, Novitskii and Safarov (`arXiv:math/0110134v1`, Theorem 4.5 and Corollary 4.6) already cover connected weakly convex tables with nonempty boundary and second fundamental form not identically zero. Peng and Wu's surface construction already uses two walls, Liouville separation and Abel inversion to synchronize one oscillator. Theorem B changes the profiles and closes the caps by a strictly convex Gevrey boundary. In higher dimensions the same transform synchronizes several oscillators and matches the hyperbolic metric through second order.
+- **Theorem A, Section 2.** For an analytic ambient metric and a quasianalytic wall in the stated Roumieu scale, each regular fixed set is covered by countably many smooth hypersurfaces under the convexity and curvature hypotheses on page 2. Its Hausdorff dimension is at most 2d − 3. The Euclidean ball attains the bound. Trapped geodesics are allowed. Corollary 2.3 treats the interior flow.
+- **Theorem B, Sections 3–6.** For every dimension d ≥ 2, even period q = 2N ≥ 2d and length L > 0, strictly convex nontrapping balls carry an open set of least period q and length L. All sectional curvatures can be kept arbitrarily close to −1 at fixed q and L. One may choose any exact Gevrey order s > 1 or membership in any nonquasianalytic class of the specified scale. Together with A this characterizes the classes with universal nullity for strictly convex tables.
+- **Theorems C and D, Section 7.** For d ≥ 3 even a neighborhood of the center of either cap in B has no local isometry into a complete boundaryless analytic manifold of dimension d − 1. In the specified separated model a return identity near the axial orbit is equivalent to the transverse width law (7.1). It determines the difference of the two inverse branches and allows asymmetric wells.
+- **Theorem E, Section 8.** Under strict negative curvature the realizable even least periods on open sets in these classes of balls are exactly 4, 6, 8, … in every dimension. A different longitudinal profile permits equal winding numbers. For q < 2d this construction gives no arbitrary pinching estimate.
+- **Theorem F, Section 8.1.** For a local return identity in the separated model, the curvature signs and ratio bound (8.5) force distinct windings and q ≥ 2d. The period bound is sharp. The ratio bound is sufficient. The general problem outside this model and the odd periods lie beyond these results.
 
-## Reading and reproducing
+The examples use variable curvature. The open periodic regions can shrink as the tables narrow. All six theorems have proofs independent of the script.
 
-`main.pdf` is the typeset paper. `main.tex` contains the proofs, the finite-parameter appendix and the bibliography; there are no external figures or bibliography files. Build from this directory with:
+## Build and run
 
-```sh
+The source includes its bibliography and requires no external figures. Tectonic may fetch TeX packages on its first run. The Python script needs NumPy and SciPy and uses no input files or network services.
+
+~~~sh
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+export VECLIB_MAXIMUM_THREADS=1 NUMEXPR_NUM_THREADS=1 RAYON_NUM_THREADS=1
 tectonic main.tex
-```
+python3 -I -B verify.py
+~~~
 
-Tectonic may need network access to populate its TeX package cache on first use. The verifier is independent of TeX and reads no data or network resources. With Python 3.8 or later and compatible NumPy and SciPy installations, run:
+The reference environment used Tectonic 0.17.0, Python 3.9.7, NumPy 2.0.2 and SciPy 1.13.1. Success prints `PASS` and returns exit status zero. Numerical results may differ slightly across platforms.
 
-```sh
-python3 verify.py
-```
+## Verification scope
 
-The reference run used Tectonic 0.17.0, Python 3.8.10, NumPy 1.24.4 and SciPy 1.10.1. A successful run prints `PASS` and exits with status zero. A failed numerical or rational inequality raises an exception. Floating-point results can vary slightly across platforms.
+| Routine | Scope |
+| --- | --- |
+| `certify_box` | Exact rational inequalities of Appendix A for the short family (5.3), d = 2, 3, 4 and N = 128, 256, 512. Checks the nine curvature ceilings in Table 1, bounds for convexity and escape, and a confined parameter box when d = 3. The derivation of the geometric bounds is in the paper. |
+| `audit_cutoff` and `audit_geometry` | Scaled cutoff quadrature, sampled curvature operators, principal curvatures and escape Hessians. At z = 1.01 the loss in height is below double precision near 1. |
+| `audit_actions` | Regularized quadrature for the action and its derivatives. The winding calculation reuses the gradient matrix. |
+| `audit_thin_tubes` | At N = d = 2, 3, 4 and S = 0.42, 0.72, compares two transverse scales in (5.2), checks the two Hessians and tests the actions. |
+| `audit_equal_rates` | Compares (8.3)–(8.4) with direct curvature tensors at five axial parameters for d = 2, 3, 4, 6 and N = 2, 3. |
+| `audit_returns` | Integrates 19 launches in dimension three for N = 128 through 256 cap hits. Repeats the first with smaller steps and separately with a 1% change to one rate. |
 
-## What the checks establish
+Only the rational checks and their comparison with the printed ceilings are exact. The trajectory event locates the opposite cap. Radii and phases are sampled at solver nodes. The report distinguishes the full nine variables from the four independent lower-section coordinates at even hits. Section 6 proves confinement, openness and least period.
 
-The paper proves the theorems without computation. The script checks the construction in Theorem B with the exponential cutoff of Gevrey order two.
+## License
 
-| Routine | Method | Scope |
-| --- | --- | --- |
-| `certify_box` | Exact rational inequalities from Appendix A | Whole-table curvature, convexity and escape bounds for `d = 2, 3, 4` and `N = 128, 256, 512`; a confined open root box for `d = 3` |
-| `audit_cutoff` | Independently scaled quadrature of the cutoff | At `z = 1.01`, `χ ≈ 3.51 × 10⁻⁵²` is resolved but `1 − χ` rounds to 1. The sampled boundary height cannot resolve that loss. |
-| `audit_geometry` | Metric derivatives, curvature matrices, escape Hessian and principal curvatures | Samples on the axis, slices, caps, seam, transition, equator and interior. All spectra must be complete and finite before reduction; empty samples and nonfinite extrema fail. |
-| `audit_actions` | Regularized action and gradient quadratures at three parameter choices per table | Compares the implemented transverse clocks with the prescribed rates at the quadrature nodes. The winding solve reuses the gradient matrix; it is not an independent observation of turns. |
-| `audit_returns` | Hamiltonian integration at unit speed (`2H = 1`) | 19 launches in dimension three at `N = 128`, each with 256 cap impacts. Only the first launch is repeated with smaller steps and separately with a 1% rate increase. |
-
-The event locates the opposite cap at `u = ±S`, not the entire boundary. The radial maximum and unwrapped phases of `vᵢ − i pᵢ` are sampled at solver nodes. At every hit the script compares both integrated transverse positions with fresh signed-coordinate integrals. It measures distance to the launch in the redundant nine-variable state at every impact and in the independent lower-wall coordinates `(x₁, x₂, p₁, p₂)` at even impacts only.
-
-At `d = 3`, `N = 128`, the rational upper bound on `sup |K+1|` is `0.03273594` rounded upwards. Across the 19 nominal runs the sampled turn counts differed from `(1, 2)` by at most `5.07 × 10⁻¹⁴`, and the largest position mismatch at a hit was below `4.73 × 10⁻¹⁷`. The maximum final distance was about `1.26 × 10⁻¹³` in all nine variables and `1.30 × 10⁻¹⁴` on the lower section. The minimum distance at earlier positive even hits on that section exceeded `1.70 × 10⁻⁴`. Sampling does not certify confinement, openness or least period; Section 6 proves them.
-
-## Citation
-
-**This preprint:** Qian Peng and Peiwei Wu (2026), *Periodic trajectories in convex Riemannian billiards: analytic rigidity and Gevrey examples*, version `1.1.0`. The preferred citation in `CITATION.cff` uses the Zenodo **concept DOI** `10.5281/zenodo.25393941` (all versions). DOI `10.5281/zenodo.25393942` identifies **only the previous release**, `1.0.0`, linked as `isNewVersionOf` in `.zenodo.json`.
-
-**Deposit step:** Once the depositor confirms the version DOI for `1.1.0`, use it in `preferred-citation.doi` and update the accompanying note and this citation. Neither the concept DOI nor the previous release DOI identifies this revision alone.
-
-**Related surface preprint [PW]:** Qian Peng and Peiwei Wu (2026), *Open sets of periodic billiard trajectories on negatively curved surfaces*, version `1.1.0`, DOI `10.5281/zenodo.25392937` (concept DOI `10.5281/zenodo.25391226`). These identifiers belong to the surface paper, not to this preprint.
+The manuscript and companion script are distributed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).

@@ -1,6 +1,6 @@
 """Run python3 verify.py with NumPy and SciPy. No network or input files.
 
-Only certify_box uses exact bounds. The tensor, action and trajectory
+Only certify_box and its comparison to the printed table use exact bounds. The tensor, action and trajectory
 checks use floating point. The preprint's appendix derives the bounds.
 """
 
@@ -17,6 +17,12 @@ from scipy.special import expn
 def require(condition, message):
     if not condition:
         raise ArithmeticError(message)
+
+
+# Row order d=2,3,4. Column order N=128,256,512. Units of 10^(-8).
+TABLE_CEILINGS = ((302624, 75434, 18845),
+                  (3273594, 807450, 201185),
+                  (21296992, 5150208, 1276931))
 
 
 def certify_box(dim, order):
@@ -100,17 +106,23 @@ def certify_box(dim, order):
             width2 += amplitude * ((1 - lower[axis]) / (1 - end))**2 / (
                 root_hi[axis] * (1 - root_hi[axis]) * separation)
         require(width2 < Fraction(43, 100), 'open box does not fit the caps')
+    if dim in (2, 3, 4) and order in (128, 256, 512):
+        column = (128, 256, 512).index(order)
+        require(ceil(curvature * 10**8) == TABLE_CEILINGS[dim-2][column],
+                'rounded rational bound differs from Table 1')
     return curvature, connection, schur
 
 
 class Table:
     """Signed regular coordinates (v,u); momenta and metric jets are in (x,y)."""
 
-    def __init__(self, dim, order, detune=1.0):
+    def __init__(self, dim, order, detune=1.0, *, span=None):
         self.dim = dim
         self.order = order
-        self.angle = pi / (2 * order)
-        self.roots = [tan(mode * self.angle)**2 / (tan(mode * self.angle)**2 + self.angle**2)
+        phase = pi / (2 * order)
+        self.angle = phase if span is None else span  # S, independent of winding angles
+        require(order >= dim >= 2 and 0 < self.angle < 1, 'invalid nodes or axial span')
+        self.roots = [tan(mode * phase)**2 / (tan(mode * phase)**2 + self.angle**2)
                       for mode in range(1, dim)]
         self.rates = [pi * mode / order for mode in range(1, dim)]
         self.rates[0] *= detune
@@ -338,9 +350,11 @@ def audit_geometry(dim, order):
     return defect
 
 
-def audit_actions(dim, order):
+def audit_actions(dim, order, *, span=None, radius=None):
     """Check analytic quadratures; the winding solve reuses the gradient matrix."""
-    table = Table(dim, order)
+    table = Table(dim, order, span=span)
+    if radius is None:
+        radius = table.height
     roots = table.roots
     count = dim - 1
     nodes, weights = np.polynomial.legendre.leggauss(64)
@@ -358,14 +372,14 @@ def audit_actions(dim, order):
         return prod(value - root for index, root in enumerate(parameters) if index != skip)
 
     for scale in (.002, .007, .011):
-        offsets = [scale * table.height**2 * root * (1 - root) *
+        offsets = [scale * radius**2 * root * (1 - root) *
                    abs(factors(root, roots, index)) for index, root in enumerate(roots)]
         turns = [root + offset for root, offset in zip(roots, offsets)]
         require(all(root < turn < limit for root, turn, limit in zip(roots, turns, roots[1:] + [1])),
                 'action sample is not interlaced')
         widths = [table.physical(index, sqrt(turn - root))
                   for index, (root, turn) in enumerate(zip(roots, turns))]
-        require(np.linalg.norm(widths) < table.height, 'action sample outside caps')
+        require(np.linalg.norm(widths) < radius, 'action sample outside caps')
         base = factors(longitudinal, roots)
         shifted = factors(longitudinal, turns)
         measure = weights * table.angle * longitudinal / 2
@@ -394,6 +408,116 @@ def audit_actions(dim, order):
     require(np.all(maximum < [1e-12, 1e-10, 1e-8]), 'action, gradient or winding mismatch')
     print(f'd={dim} N={order}: action error={maximum[0]:.3g}, gradient error={maximum[1]:.3g}, '
           f'quadrature winding error={maximum[2]:.3g}')
+
+
+def thin_point(table, x, u):
+    """Evaluate the two tube Hessians using the original y coordinate."""
+    k = table.dim - 1
+    roots = np.array(table.roots)
+    weights = np.array([abs(prod(a - c for c in roots if c != a)) for a in roots])
+    point = np.r_[x, table.physical(k, u)]
+    regular = table.chart(point)
+    values, first, second = table.jets(regular, False)
+    metric, gamma, operator = tensor(values, first, second)
+    w = values[k]
+    b = atanh(u)
+    db = sqrt(prod(w - roots))  # derivative in physical y
+    ddb = db * first[k] * sum(1 / (w - roots)) / 2
+    longitudinal = -2 * b * db * gamma[k]
+    longitudinal[k, k] += 2 * (db**2 + b * ddb)
+    ei = weights * (w - roots)
+    norm2 = np.dot(ei, x**2)
+    x2 = np.dot(weights, x**2)
+    gradient = np.r_[2 * ei * x, first[k] * x2]
+    radial = np.diag(np.r_[2 * ei, second[k] * x2])
+    radial[:k, k] = radial[k, :k] = 2 * first[k] * weights * x
+    radial -= np.einsum('m,mij->ij', gradient, gamma)
+    require(np.min(np.linalg.eigvalsh(radial[:k, :k])) > 0, 'bad tube transverse block')
+    cross = radial[:k, k]
+    schur = radial[k, k] - cross @ np.linalg.solve(radial[:k, :k], cross)
+    ratio = schur / (2 * norm2 * db**2)
+    require(np.isfinite(ratio) and abs(ratio - 1) < .02, 'tube Schur expansion')
+    if u:
+        require(np.min(np.linalg.eigvalsh(longitudinal)) > 0, 'axial Hessian test')
+    else:
+        expected = np.zeros_like(longitudinal)
+        expected[k, k] = 2 * db**2
+        require(np.allclose(longitudinal, expected, atol=1e-15), 'middle slice Hessian')
+    require(np.min(np.linalg.eigvalsh(longitudinal + radial)) > 0, 'tube escape test')
+    error = np.linalg.norm(operator + np.eye(len(operator)), ord=2)
+    require(np.isfinite(error), 'nonfinite defect in tube')
+    return error, abs(ratio - 1)
+
+
+def audit_thin_tubes():
+    """Sample the first permitted N in each dimension at two independent lengths."""
+    for dim in (2, 3, 4):
+        for span in (.42, .72):
+            table = Table(dim, dim, span=span)
+            roots = table.roots
+            w_end = 1 / (1 - span**2)
+            max_e = max((w_end - a) * abs(prod(a - c for c in roots if c != a)) for a in roots)
+            defects, schur_errors = [], []
+            directions = list(np.eye(dim - 1)) + [np.arange(1., dim)]
+            for delta in (.002, .001):
+                radius = delta / sqrt(max_e)
+                samples = [thin_point(table, radius * direction / np.linalg.norm(direction), u)
+                           for direction in directions for u in (0., .5 * span, -span)]
+                defects.append(max(pair[0] for pair in samples))
+                schur_errors.append(max(pair[1] for pair in samples))
+            require(0 < defects[1] and 3.8 < defects[0] / defects[1] < 4.2,
+                    'tube curvature scale')
+            print(f'Thin d=N={dim}, S={span}, length={4*dim*atanh(span):.8g}, '
+                  f'defects={defects[0]:.3g}, {defects[1]:.3g}; '
+                  f'maximum Schur ratio error={max(schur_errors):.3g}')
+            audit_actions(dim, dim, span=span, radius=radius)
+
+
+def audit_equal_rates():
+    """Check the axial curvatures in Section 8 in independent physical y coordinates."""
+    c = 1 / 20
+    limit = 100
+    for dim in (2, 3, 4, 6):
+        k = dim - 1
+        nodes = np.arange(1, dim, dtype=float) / (2 * k)
+        masses = 1 - nodes
+        integrals = np.array([
+            2 * quad(lambda v: (1 - c / (1 + v*v)) / (m + v*v),
+                     0, limit, epsabs=1e-13, epsrel=1e-13)[0] for m in masses])
+        scaled = np.sqrt(masses) * integrals
+        require(np.all(scaled > .94 * pi) and np.all(np.diff(scaled) < 0),
+                'equal-winding transform ordering')
+        for order in (2, 3):
+            constants = (pi / (order * integrals))**2
+            maximum = -np.inf
+            mismatch = 0.
+            for v in (0., .25, 1., 5., 100.):
+                w = 1 + v*v
+                gaps = w - nodes
+                density = 1 - c / w
+                dw = 2 * v / density
+                ddw = 2 / density**2 - 4 * c * v*v / (density**3 * w**2)
+                # dy/db = 1/sqrt(A(w)). Pass physical derivatives to the tensor routine.
+                first = np.r_[np.zeros(k), dw * sqrt(prod(gaps))]
+                second = np.r_[[2 * constants[i] * prod(abs(a - u) for u in nodes if a != u)
+                                for i, a in enumerate(nodes)],
+                               prod(gaps) * (ddw + .5 * dw**2 * sum(1 / gaps))]
+                actual = tensor(np.r_[nodes, w], first, second)[2]
+                predicted = []
+                for i, j in combinations(range(dim), 2):
+                    if j == k:
+                        predicted.append((constants[i] - .5 * gaps[i] * ddw + .25 * dw**2)
+                                         / gaps[i]**2)
+                    else:
+                        quotient = (constants[i] * gaps[j] - constants[j] * gaps[i]) / (nodes[j] - nodes[i])
+                        predicted.append((quotient - .25 * dw**2) / (gaps[i] * gaps[j]))
+                spectrum = finite_spectrum(np.linalg.eigvalsh(actual), len(predicted),
+                                           'equal-winding curvature spectrum')
+                maximum = max(maximum, np.max(spectrum))
+                mismatch = max(mismatch, np.max(abs(actual - np.diag(predicted))))
+            require(maximum < 0 and mismatch < 5e-11, 'equal-winding axis formula')
+            print(f'Equal windings d={dim}, N={order}: largest sampled K={maximum:.5g}, '
+                  f'axis tensor discrepancy={mismatch:.3g}')
 
 
 def launch(table, parameters):
@@ -551,6 +675,8 @@ def main():
             audit_actions(dim, order)
         require(all(3.8 < before / after < 4.2 for before, after in zip(defects, defects[1:])),
                 'unexpected defect scaling')
+    audit_thin_tubes()
+    audit_equal_rates()
     audit_returns(128)
     print('PASS: rational table bounds and numerical geometry, action and return checks.')
 

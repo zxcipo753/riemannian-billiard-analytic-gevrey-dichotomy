@@ -18,6 +18,7 @@
 \newcommand{\D}{\mathcal D}
 \newcommand{\II}{\mathrm{II}}
 \newcommand{\id}{\mathrm{Id}}
+\newcommand{\CM}{C^{\{m\}}}
 \newcommand{\Hess}{\operatorname{Hess}}
 \newcommand{\artanh}{\operatorname{artanh}}
 \newcommand{\dd}{\,\mathrm{d}}
@@ -32,39 +33,45 @@
 \title{\Large\bfseries Periodic trajectories in convex Riemannian billiards:\\[.2em]
   analytic rigidity and Gevrey examples}
 \author{Qian Peng\thanks{Corresponding author. \href{mailto:qianpeng@student.unimelb.edu.au}{qianpeng@student.unimelb.edu.au}.} \and Peiwei Wu}
-\date{December 19, 2026}
+\date{December 19, 2026; expanded December 26, 2026}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-Can an open set of rays in a strictly convex billiard close after the same
-number of reflections? We show that, with a real-analytic ambient metric,
-the answer changes at the analytic endpoint of the Gevrey scale. For
-analytic boundary we give a direct proof of the measure-zero conclusion
-under strict convexity, and prove it also under weak convexity in
-nonpositive curvature. Neither argument requires nontrapping: first
-variation bounds every flight on a putative periodic component. In the
-opposite direction, for every dimension $d\ge2$, every $s>1$ and all
-sufficiently large $N$, we construct strictly convex nontrapping balls
-with Gevrey-$s$ boundary and an open set of least period $2N$. Their
-analytic metrics have nonconstant sectional curvature uniformly within
-$O_d(N^{-2})$ of $-1$. A single integral transform synchronizes the
-transverse motions and matches the two-jet of a hyperbolic metric. In
-dimensions at least three the induced metric of a reflecting cap admits
-no isometric embedding into a closed analytic manifold of the same
-dimension.
+For every $d\ge2$, every even $q\ge4$ and every $L>0$, we construct a
+strictly convex nontrapping $d$-ball with analytic metric of negative
+sectional curvature and an open set of billiard trajectories of least
+period $q$ and length $L$. The boundary can have any exact Gevrey order
+$s>1$. For $q\ge2d$ the curvature can be made arbitrarily close to
+$-1$ with $q$ and $L$ fixed. An action identity synchronizes the
+transverse oscillations. A converse gives the sharp lower bound $2d$ for local
+return identities in a pinched class of separated metrics. Without
+pinching, equal winding numbers become possible. Among Denjoy--Carleman classes with log-convex normalized weights,
+quasianalyticity is equivalent to universal measure zero of regular
+periodic collision states for strictly convex tables in analytic metrics.
 \end{abstract}
 
 \section{The question and the results}\label{sec:intro}
 
-The measure of periodic rays enters the second-term problem for the
-spectral counting function \cite{Ivrii}. We study the dynamical question
-for Riemannian billiards, allowing the metric to vary. On surfaces, Peng
-and Wu \cite[Theorem~1]{PW} construct fully analytic examples with $K<0$,
-an open set of least period $q$ and $\sup|K+1|<14/q^2$ for each $q\ge3$.
-What happens if the boundary must also be convex? With that constraint
-the regularity of the boundary matters even when the metric stays analytic.
+The periodic rays of a billiard enter Ivrii's sufficient condition for
+the two-term spectral asymptotics \cite{Ivrii}. We consider how their
+measure depends on the regularity of the reflecting wall when the
+ambient metric is real analytic. On negatively curved surfaces, Peng
+and Wu \cite[Theorem~1]{PW} construct fully analytic tables with an open
+set of least period $q$ and $\sup|K+1|<14/q^2$ for each $q\ge3$.
+Those tables have a concave part of the boundary.
+
+Strict convexity changes the question. For analytic walls an identity
+of return maps propagates to near-tangent rays, where any fixed number
+of flights has vanishing total length. With a nonquasianalytic wall we
+can preserve just two analytic patches. The difficulty is to obtain a
+common return on an open set of the \emph{full} section while keeping
+the curvature close to $-1$ even in planes transverse to the flights.
+We will prescribe the period and length first, and achieve pinching
+by narrowing the table around a single bouncing ray.
+
+\subsection{Setting and results}
 
 Let $M$ be compact of dimension $d\ge2$, with smooth Riemannian metric
 $g$ and smooth boundary. Put $k=d-1$. With $\nu$ the outward unit normal,
@@ -73,10 +80,10 @@ our sign convention and reflection law are
  \II(V,W)=\langle\nabla_V\nu,W\rangle,\qquad
  R_\nu v=v-2\langle v,\nu\rangle\nu .
 \]
-Strict and weak geodesic convexity mean respectively $\II>0$ and
-$\II\ge0$ as quadratic forms, not a hypothesis on uniqueness of geodesics
-between two points. Our collision section is the \emph{open} unit coball
-bundle
+Strict and weak convexity mean $\II>0$ and $\II\ge0$, respectively.
+We impose no uniqueness condition on connecting geodesics.
+
+Our collision section is the open unit coball bundle
 \[
  \Sigma=\{(x,\eta)\in T^*\partial M:|\eta|<1\},\qquad
  v=\eta^\sharp-\sqrt{1-|\eta|^2}\,\nu_x .
@@ -95,63 +102,95 @@ flights, $\tau_j$ for their durations, and
  L_q=\sum_{j=1}^q\tau_j,\qquad
  \mathcal P_q=\{z\in\D_q:B^qz=z\}.
 \]
-This is a fixed set, not necessarily a set of \emph{least} period $q$.
+Here $q\ge1$ counts flights. A fixed state may have smaller least period.
 Nontrapping means that no unreflected unit geodesic stays in the table
 indefinitely in either time direction.
 
-\begin{result}[Analytic convexity rigidity]\label{thm:A}
-Let the compact Riemannian manifold and its boundary be real analytic,
-including the metric up to the boundary. Suppose either
-\begin{itemize}
-\item $\II>0$, with no restriction on sectional curvature; or
-\item $\II\ge0$ and every sectional curvature is nonpositive.
-\end{itemize}
-Then $\mu(\mathcal P_q)=0$ for every $q\ge1$, and hence
-$\mu(\bigcup_{q\ge1}\mathcal P_q)=0$. No nontrapping hypothesis is needed.
+We work in analytic ambient charts, with the metric analytic across the
+boundary. An analytic manifold with analytic boundary and metric up to
+the wall has such local extensions. To specify boundary regularity, let
+$m=(m_n)_{n\ge0}$ be positive and log-convex, with $m_0=m_1=1$. The
+Roumieu class $\CM$ consists of smooth functions satisfying, on compact
+subsets of charts,
+\[
+                 \|D^n f\|\le C^{n+1} n!\,m_n\qquad(n\ge0).
+\]
+We apply this bound to local boundary graphs. The class is
+\emph{quasianalytic} if a flat one-variable germ in it is zero.
+The weights $m_n=(n!)^{s-1}$ give the Gevrey classes $G^s$ for
+$s\ge1$, including the analytic class $G^1$.
+
+\begin{result}[Convexity and quasianalyticity]\label{thm:A}
+Suppose $\II\ge0$, the metric is analytic and the boundary belongs to
+a quasianalytic class $\CM$ as above. On each connected component of $M$
+meeting the boundary suppose that either $\II\not\equiv0$ or all sectional
+curvatures are nonpositive. Then at each point of $\mathcal P_q$,
+$B^q-\id$ has a nonzero Taylor coefficient in local coordinates.
+The union of the $\mathcal P_q$ is covered by countably many smooth
+hypersurfaces in $\Sigma$. In particular it has measure zero and
+Hausdorff dimension at most $2d-3$.
+This includes every strictly convex analytic table.
+No nontrapping assumption is needed.
 \end{result}
 
-For $s\ge1$, a function is of class $G^s$ if, locally on compact sets,
-its derivatives of multi-order $\gamma$ are bounded by
-$C^{|\gamma|+1}(|\gamma|!)^s$. We use this condition on boundary graphs
-in analytic ambient coordinates. Thus $G^1$ is the analytic class.
-
-\begin{result}[Strictly convex Gevrey examples]\label{thm:B}
-Fix $d\ge2$, $s>1$ and $0<\varepsilon<1$. For every sufficiently large
-integer $N$ there is a compact domain $M_N$ diffeomorphic to a closed
-$d$-ball, with the following properties:
+\begin{result}[Prescribed period and length]\label{thm:B}
+Let $d\ge2$, $N\ge d$ be integers. Fix $L>0$, $0<\varepsilon<1$ and
+$s>1$. There exists a compact domain diffeomorphic to a closed $d$-ball
+with the following properties.
 \begin{enumerate}
-\item Its ambient metric $g_N$ is real analytic on a neighborhood of
-$M_N$. Its sectional curvature is nonconstant and, on every two-plane,
-\[
-             -1-\varepsilon<K_{g_N}<-1+\varepsilon .
-\]
-\item The boundary is strictly geodesically convex, of class $G^s$
-(in particular smooth), and not real analytic. The table is nontrapping.
-\item A nonempty open subset of the full collision section consists
-of regular states of least period $2N$. Their common length is
-\[
-        4N\artanh\left(\frac{\pi}{2N}\right)\longrightarrow 2\pi .
-\]
+\item The metric is real analytic on a neighborhood of the domain.
+Its sectional curvature is nonconstant and $|K+1|<\varepsilon$ on every
+two-plane.
+\item The table is strictly geodesically convex and nontrapping. Its
+boundary belongs to $G^s$ and to no $G^\sigma$ with $1\le\sigma<s$.
+\item A nonempty open set in the collision section consists of regular
+states of least period $2N$ and common length $L$.
 \end{enumerate}
-The curvature error $\sup |K_{g_N}+1|$ is $O_d(N^{-2})$ for the cutoffs
-used here. The threshold for $N$ may depend on $d,s,\varepsilon$.
+For fixed $d,N,L$ one ambient metric works for all $\varepsilon$ and $s$.
+One may also prescribe membership of the boundary in any given
+nonquasianalytic class $\CM$ in place of exact Gevrey order.
 \end{result}
 
-The two reflecting caps of our boundary sphere are the disks
-$|x|<h$, $y=\pm h$ in the coordinates of Section~\ref{sec:metric}.
-The word cap refers to these patches, not to a round metric. Although
-each patch is analytic, its intrinsic geometry already restricts how
-one could complete it.
+Thus for each fixed dimension the universal nullity assertion for
+strictly convex tables in analytic metrics characterizes quasianalyticity
+among these classes. For fixed period and length the open sets may shrink
+as the transverse radius decreases.
+We also give a family with comparable longitudinal and transverse scales
+as $N\to\infty$, with
+\begin{equation}\label{eq:balanced}
+  L=4N\artanh\left(\frac{\pi}{2N}\right)\longrightarrow 2\pi,
+  \qquad \sup|K+1|=O_d(N^{-2}).
+\end{equation}
+The finite bounds in Appendix~\ref{app:cert} concern this latter family.
 
-\begin{result}[Intrinsic obstruction for the caps]\label{thm:C}
-For $d\ge3$, neither reflecting cap in Theorem~\ref{thm:B}, with its
-induced metric, admits an isometric embedding into a compact boundaryless
-real-analytic Riemannian manifold of dimension $d-1$. In particular it
-cannot occur isometrically in the boundary of a compact real-analytic
-Riemannian $d$-manifold with analytic boundary.
+We call the two analytic patches around the ends of the central ray
+the reflecting caps. The table is completed away from these caps.
+There is an obstruction even if one forgets the ambient coordinates.
+
+\begin{result}[Intrinsic obstruction]\label{thm:C}
+For $d\ge3$, no neighborhood of the center of either cap in
+Theorem~\ref{thm:B}, with its induced metric, admits a local isometry
+into a complete boundaryless real-analytic Riemannian manifold of
+dimension $d-1$. In particular, neither cap embeds isometrically in
+the analytic boundary of a compact analytic Riemannian $d$-manifold.
 \end{result}
 
-\paragraph{Relation to earlier work.}
+Theorem~\ref{thm:D} below gives a converse to the construction. In the
+separated model with the specified longitudinal profile, a local identity
+of the return map determines the widths of all transverse wells. Negative
+sectional curvature at the center forces their winding numbers to be
+strictly ordered. This gives the sharp lower bound $2d$ in that model
+and explains the unequal coefficients responsible for Theorem~\ref{thm:C}.
+Changing the longitudinal profile removes the ordering constraint.
+In Section~\ref{sec:equal}, Theorem~\ref{thm:E} realizes every even
+period $q\ge4$ in every dimension, with strictly negative curvature
+and arbitrary length. The price in that construction is loss of the
+pinching estimate. Theorem~\ref{thm:F} shows that under a curvature
+ratio bound the threshold $2d$ persists for arbitrary even longitudinal
+profiles in the separated model. We obtain no odd periods.
+
+\subsection{Background and idea of the proof}
+
 Novitskii and Safarov \cite[Definitions 3.4, 3.6 and Theorem 4.5]{NS}
 extend the analytic theory of Safarov and Vassiliev \cite{SV}. In the
 case of nonempty boundary, take a compact connected manifold and a
@@ -177,13 +216,16 @@ acceleration. A positive-measure periodic set in the section would sweep
 out positive volume in a transverse flow box. Thus the corollary covers
 each weakly convex component with $\II\not\equiv0$, in particular the
 strict case, without nontrapping or a sign condition on $K$. Our direct
-section proof also treats totally geodesic walls under $K\le0$ by a
-Jacobi-field argument.
+section proof treats totally geodesic walls under $K\le0$ as well.
+For quasianalytic walls we allow weights without a differentiation
+bound on $m_{n+1}/m_n$. A single shift of the weights suffices for
+arbitrarily many reflections because the ambient flow is analytic.
 
-For each nonquasianalytic class in that scale, \cite[Theorem 4.8]{NS}
-gives a Riemannian billiard in the class with zero boundary curvature:
-both the absolutely periodic set for some fixed $(T,\ell)$ and the
-nonperiodic set have positive measure. Theorem~\ref{thm:B} instead keeps
+For each nonquasianalytic class in that scale, Novitskii and Safarov
+\cite[Theorem 4.8]{NS} describe a Riemannian billiard in the class
+with zero boundary curvature. They obtain positive measure both for
+the absolutely periodic set at some fixed $(T,\ell)$ and for the
+nonperiodic set. Theorem~\ref{thm:B} keeps
 the metric analytic and makes the boundary strictly convex. Only the
 completion of the two caps loses analyticity.
 
@@ -197,32 +239,48 @@ gives a common length and least period $2N$ on an open annulus for the
 even-period construction. In fact, when $d=2$, put $G=w-a_1$ and
 $V=t_1-a_1$. Our metric \eqref{eq:metric} is $(G-V)(dx_1^2+dy^2)$,
 and \eqref{eq:I} and \eqref{eq:width} give the same width law as in
-\cite[Section~2]{PW}:
+\cite[Section~2]{PW}, namely
 \[
  \frac{\dd}{\dd r}\bigl(2X_1(a_1+r)\bigr)
    =\frac{N}{\pi\sqrt r}\int_{-h}^h\frac{\sqrt{G(y)}}{G(y)-r}\dd y,
  \qquad 0<r<1-a_1 .
 \]
 The profiles and the completion differ. The construction in \cite{PW}
-excises an analytic disk from a cylinder; the resulting negatively curved
-surface must have a negative direction of $\II$ somewhere by
+excises an analytic disk from a cylinder. The resulting surface must have a negative direction of $\II$ somewhere by
 Theorem~\ref{thm:A}. Here the table itself is a strictly convex,
 nontrapping disk when $d=2$.
-For several oscillators we must obtain the same rational translation
-on a full family of tori while matching a hyperbolic two-jet to control
-mixed planes. A product would have flat mixed planes. For integrable
-Liouville billiards more generally see Popov and Topalov \cite{PT}.
-Neither preprint is used in our proofs.
 
-\paragraph{Scope.}
-The dichotomy concerns strict convexity in the Gevrey scale with analytic
-ambient metric. The metric varies with $N$, the tables shrink, and we
-claim no uniform lower bound on the size of the periodic set.
-Theorem~\ref{thm:B} is not a counterexample for a fully
-analytic table, nor for Euclidean billiards. Theorem~\ref{thm:C} concerns
-this cap metric only. We do not decide whether other compact fully
-analytic, nonconvex examples in negative curvature exist in dimensions
-$d\ge3$.
+\paragraph{Several transverse directions.}
+For a three-dimensional analytic Liouville table of classical type with
+a nonclosed boundary geodesic, Popov and Topalov \cite[Theorem~5.1]{PT}
+prove nondegeneracy of the frequency map in their two boundary charts.
+Their action derivatives compute billiard frequencies
+\cite[Section~5 and Appendix]{PT}. We seek a \emph{constant rational}
+frequency vector on a local family of tori. Only the part of the table
+seen by these tori needs to be separable.
+
+Ordered winding numbers also occur for individual periodic trajectories
+in Euclidean ellipsoids. Casas and Ram\'irez-Ros \cite[Theorem~9]{CR}
+derive period bounds from this ordering and parity, including $2d$ for
+one caustic type in dimension $d$. Dragovi\'c and Radnovi\'c
+\cite[Theorem~4.2]{DR} prove the ordering. Here the constraint comes
+from sectional curvatures at one point together with an identity of
+return maps near a bouncing ray.
+
+Here is the construction. Place one interval $[a_i,b_i]$ at each
+transverse well. The jumps of the single function
+$\prod_i\sqrt{(z-b_i)/(z-a_i)}$ across these intervals give an identity
+between the longitudinal and transverse actions. The same integral
+transform that prescribes the widths also matches the metric through
+second order along the entire central ray to a hyperbolic metric.
+This controls the mixed planes, which would be flat in a product.
+A transverse quadratic form depending on position along the ray then
+closes the table without disturbing the two reflecting patches.
+
+All proofs are independent of \cite{NS,PW}. The examples concern
+variable curvature. They yield no conclusion for Euclidean billiards
+or for a fixed space form. The cap obstruction leaves open the possibility
+of other fully analytic, nonconvex constructions in dimensions $d\ge3$.
 
 \section{Continuation at bounded length}\label{sec:rigidity}
 
@@ -257,30 +315,63 @@ For small $b>0$ this contradicts positivity on $(0,b]$. The argument
 does not bound the time of approach to the boundary.
 \end{proof}
 
-\subsection{Analyticity and first variation}
+\subsection{Regularity and first variation}
 
-In boundary charts we may extend the analytic coefficients a little past
-the boundary, keeping the metric positive. Analytic dependence for the
-geodesic equation and the implicit function theorem at the terminal
-transverse zero of a defining function give an analytic hit time locally.
-It remains the \emph{first} hit: inwardness protects a short initial
-interval, the compact middle portion stays a positive distance from the
-boundary, and the defining function is strictly monotone near the hit.
-Reflection is analytic. Iteration shows that $\D_q$ is open and the times
-and maps there are analytic. Reversing the last flight, starting with
-the negative of the pre-impact velocity reconstructed by reflection,
-recovers the previous state. Thus $B$ is injective and a local
-diffeomorphism on $\D_1$. No global analytic doubling is required.
+We give the regularity argument since a boundary derivative need not
+belong to the original class. If $m$ is normalized as above, log-convexity
+gives
+\begin{equation}\label{eq:weights}
+       m_j\prod_{i=1}^j m_{n_i}\le m_n,\qquad
+       n_i\ge1,\quad \sum_i n_i=n .
+\end{equation}
+Indeed $m_a m_b\le m_{a+b-1}$ for $a,b\ge1$ by monotonicity of successive
+ratios. Apply this $j$ times. The chain rule divided by $n!$ now gives
+closure under composition. For outer order $j$ one sums over the ordered
+compositions $(n_1,\ldots,n_j)$, using the operator norms of the
+derivatives divided by their respective factorials. There are $2^{n-1}$
+ordered compositions in all.
 
-Suppose $\mu(\mathcal P_q)>0$. There are at most countably many open
-components of $\D_q$, by second countability. In one of them, $U$, take
-a density point of the fixed set belonging to that set. In a common chart
-near this point, a first nonzero homogeneous Taylor term of a component
-of $B^q-\id$ would be bounded away from zero in absolute value on some
-open subset of the unit sphere. The Taylor remainder then excludes a
-cone of fixed positive volume fraction from the zero set at all small
-scales. This contradicts density one. All Taylor coefficients vanish,
-so the identity holds locally and by analytic continuation throughout $U$.
+For local inversion write $f\circ g=\id$. On compact subsets take
+$\|(Df)^{-1}\|\le B$ and $\|D^j f\|/j!\le A^{j+1}m_j$ on the relevant
+image. Solving for $D^n g$ in the chain rule, \eqref{eq:weights} bounds
+$\|D^n g\|/(n!m_n)$ by the coefficient of $t^n$ in the analytic solution
+near zero of
+\[
+                b=Bt+B\sum_{j\ge2} A^{j+1} b^j,\qquad b(0)=0 .
+\]
+Indeed the linear term bounds $Dg$ and each term of degree $n\ge2$
+on the right uses only lower coefficients. The analytic implicit
+function theorem for this scalar equation gives exponential coefficient
+bounds. This proves inverse closure, hence implicit closure by adjoining
+the independent variables.
+
+Set $\widehat m_n=m_{n+1}/m_2^n$. This is again normalized and log-convex.
+It dominates $m$ up to exponential factors, and one derivative of a
+$\CM$ function belongs to $C^{\{\widehat m\}}$ since $n+1\le 2^n$
+for $n\ge1$. Quasianalyticity passes to the latter class. The primitive
+vanishing at zero of any flat one-variable germ in the shifted class
+is flat in the original class, as the derivative bound of order $n-1$
+contains $m_n$. In several variables restrict to lines through the
+flat point and continue on each interval in a small ball. Continuation
+uses that the set of zero germs is closed as well as open, by continuity
+of all derivatives.
+
+Local boundary parametrizations, unit normals and the identification
+of tangential covectors with inward velocities thus belong to the shifted
+class. The geodesic flow is analytic in ambient coordinates. At a regular
+arrival the implicit equation for the hit time belongs to the shifted
+class and is transverse in time. The hit remains first for nearby states.
+Inwardness protects a short initial interval, the compact middle portion
+stays away from the boundary, and a defining function is strictly monotone
+near arrival. Reflection and all further compositions use the same
+shifted class. Thus $\D_q$ is open and the iterates and flight times
+are quasianalytic there. Reversing the last flight from the negative of
+the reconstructed incident velocity gives a smooth local inverse and
+proves injectivity of $B$ on $\D_1$.
+
+Suppose $B^q-\id$ is flat at a fixed point in local coordinates.
+Quasianalyticity gives the identity near that point and then on
+the entire component $U$ of $\D_q$ containing it.
 
 For a family of regular flights let $x_j$ denote its moving endpoints
 and $v_j^-,v_j^+$ the incident and reflected unit velocities. Reparametrize
@@ -303,14 +394,15 @@ positive constant there. Each of the $q$ durations is at most $L$.
 
 \begin{lemma}[Closedness in the open section]\label{lem:closed}
 Under weak convexity, an identity component $U$ as above is all of the
-open unit coball bundle over one connected boundary component.
+open unit coball bundle over one connected boundary component. This is
+the only boundary component of the corresponding component of $M$.
 \end{lemma}
 
 \begin{proof}
 Take $z_n\in U$ converging to $z\in\Sigma$. Pass to a subsequence for
 which all durations converge in $[0,L]^q$, say to $T_1,\ldots,T_q$.
 For finite-time continuous dependence we may work in a smooth extension
-to a closed manifold: extend in collar charts, patch positive metrics
+to a closed manifold. Extend in collar charts, patch positive metrics
 by a partition of unity and continue on the other side of a smooth double.
 This auxiliary extension need not implement reflection.
 
@@ -327,13 +419,23 @@ no later flight can collapse to length zero.
 
 Now $z\in\D_q$, and a connected chart there about $z$ meets $U$, so
 $z\in U$. Thus $U$ is open and relatively closed in $\Sigma$. Its
-connectedness and the connected disk fibers (which contract to the zero
-section) give the assertion.
+connectedness and the connected disk fibers give the assertion. In fact
+the boundary of the corresponding component of $M$ is connected.
+To see this, consider all interior unit states reached \emph{during the
+first flight} from $U$. This set is open by transversality. It is closed
+in the interior unit bundle of that component as well. For a converging
+sequence the backward times to the wall are bounded by $L$. A subsequence
+converges to a positive time with endpoint on the starting wall. As in
+the forward argument, a first contact is transverse and cannot occur
+earlier. The limit therefore comes from $U$. The interior unit bundle
+is connected since one can push paths off the boundary in a collar and
+the unit sphere fibers are connected. A short inward flight from any
+other boundary component would miss this set, a contradiction.
 \end{proof}
 
 For example, the cylinder $[-a,a]\times S^1$ with metric
 $dr^2+\cosh^2 r\dd\theta^2$ has $K=-1$ and outward principal curvature
-$\tanh a>0$ on both boundary circles. The core is trapped; an incoming
+$\tanh a>0$ on both boundary circles. The core is trapped. An incoming
 unit ray with conserved $\cosh^2 r\,\dot\theta=1$ has
 $\dot r^2=\tanh^2 r$ and takes infinite time to reach the core.
 Lemma~\ref{lem:closed} excludes this behavior only in the limit of the
@@ -357,18 +459,15 @@ state converges to $(x,\xi)$ in the closed velocity hemisphere. The
 implicit function argument is uniform for nearby base points and tangent
 directions by positivity of $\kappa$. Induction for the fixed finite
 number $q$ gives $L_q(x,v_e)\to0$. All these initial states are in $U$,
-contradicting $L>0$. This proves the strict case without using curvature.
+contradicting $L>0$.
 
-In the weak case $C$ must therefore be totally geodesic: a semidefinite
-form without a positive direction vanishes. For each $0\le j<q$,
-$B^j(U)$ is open, connected and consists of $q$-fixed states by repetition
-of the regular itinerary. Analytic continuation on the component of
-$\D_q$ containing it, followed by Lemma~\ref{lem:closed} and the same
-grazing argument, shows that \emph{every} wall visited is totally geodesic.
+The entire boundary of the component under consideration must therefore
+be totally geodesic, since a semidefinite form without a positive
+direction vanishes. In particular this holds at every reflection.
 
 \begin{proof}[Completion of the proof of Theorem~\ref{thm:A}]
 Assume now $K\le0$. Vary the initial direction in $U$ at a fixed base
-point, with nonzero initial derivative; this is possible since $d\ge2$.
+point, with nonzero initial derivative, possible since $d\ge2$.
 Use common unit-speed time on each branch, smoothly prolonging individual
 geodesic segments for the variation. The resulting one-sided Jacobi fields
 satisfy $J(0)=0$, $D_tJ(0)\ne0$. At an intermediate hit of varying time
@@ -398,25 +497,24 @@ orthonormal $E,F$. The initial derivative of $|J|^2$ is zero and its
 initial second derivative is strictly positive. Global convexity thus
 forces $|J(L^-)|^2>0$. But the last impact is at the fixed starting
 point at the common time $L$, so $J(L^-)=0$. This contradiction proves
-the weak case. Countable subadditivity gives the assertion for all periods.
+the finite-order assertion. At a fixed point choose a scalar component
+of $B^q-\id$ with first nonzero derivative of order $m$. Some derivative
+of order $m-1$ vanishes there with nonzero gradient. Its regular zero
+locus is a smooth hypersurface. Countably many charts, derivatives and
+periods suffice, giving both the measure and dimension assertions.
 \end{proof}
 
-\paragraph{Where analyticity enters.}
-For the section proof it suffices that on each regular domain the local
-coordinate differences of the iterates and the identity lie in a
-quasianalytic class: a zero Taylor series must imply a zero germ.
-The cone argument uses only the first nonzero Taylor term. Once a zero
-germ exists, the set of such germs is also relatively closed, since
-all derivatives vanish at a limit point by smoothness. This observation
-is conditional on regularity of the iterates, not merely on a class
-label for the boundary; one needs closure under the flow, implicit hit
-times and composition to deduce it from geometric data.
+The dimension bound is attained for every $q\ge3$ in the Euclidean unit
+ball. The states with $|\eta|=\cos(\pi/q)$ trace regular $q$-gons in
+central planes and form a hypersurface.
+The curvature qualification at a totally geodesic wall is essential.
+On a round hemisphere each flight ends at the antipode and $B^2=\id$.
 
 \subsection{Section and flow}
 
 The section assertion does not count a closed geodesic that never reflects.
 We record the distinction explicitly. Flow boxes here use Liouville
-volume on the interior unit tangent bundle; only its smooth positive
+volume on the interior unit tangent bundle. Only its smooth positive
 density matters.
 
 \begin{corollary}\label{cor:flow}
@@ -439,8 +537,8 @@ coordinate gives an analytic time $t=T(z)$ on a neighborhood. A countable
 collection of such neighborhoods covers the return pairs. If the returning
 states had positive measure, in one chart the remaining analytic equations
 would vanish on a positive-measure set, hence on a connected open set by
-the density argument above. First variation for closed unit geodesics
-there gives $dT=0$: the two endpoint terms cancel. Fix the resulting
+the regular zero locus argument above. First variation for closed unit geodesics
+there gives $dT=0$ because the two endpoint terms cancel. Fix the resulting
 common time $T>0$.
 
 The time-$T$ identity continues throughout a connected component of the
@@ -458,7 +556,7 @@ In nonpositive curvature there is also a pointwise argument for interior
 returns. Jacobi convexity as above excludes conjugacy along any interior
 segment. Nonzero preimages of a base point under its exponential map on
 this open domain are discrete, hence countable. Their directions have
-spherical measure zero; Fubini applies since the return pairs form a
+spherical measure zero. Fubini applies since the return pairs form a
 relatively closed set in an open domain, exhaustible by compact sets
 whose projections are compact. For unrestricted curvature a closed round
 sphere as a disjoint component would preclude dropping the component
@@ -477,23 +575,28 @@ observation is not needed to define the regular sets $\mathcal P_q$.
 We construct the examples in Theorem~\ref{thm:B}. Write the physical
 coordinates as $(x,y)=(x_1,\ldots,x_k,x_d)$, $k=d-1$. Think of $y$ as
 the coordinate of a flight between two walls. The longitudinal profile
-will determine an integral transform $I$; the same $I$ will prescribe
+determines an integral transform $I$ that prescribes
 both the transverse coordinates and their actions.
 
 \subsection{Nodes and longitudinal profile}
 
-For $N>k$ put
+The longitudinal half-length $\ell$ and the winding angles $\varphi_i$
+play different roles. Set
 \begin{equation}\label{eq:nodes}
- S=\frac{\pi}{2N},\qquad r_i=\frac{i}{N},\qquad
- a_i=\frac{\tan^2(iS)}{\tan^2(iS)+S^2}\quad(1\le i\le k).
+ \begin{gathered}
+ \ell=\frac{L}{4N},\qquad S=\tanh\ell,\qquad
+ r_i=\frac{i}{N},\qquad \varphi_i=\frac{\pi r_i}{2},\\
+ a_i=\frac{\tan^2\varphi_i}{\tan^2\varphi_i+S^2}
+                  \qquad (1\le i\le k).
+ \end{gathered}
 \end{equation}
+Since $N>k$, all angles are in $(0,\pi/2)$.
 Set $a_{k+1}=1$ and define
 \[
  A(z)=\prod_{i=1}^k(z-a_i),\qquad A_i(z)=\prod_{j\le k,\ j\ne i}(z-a_j),
  \qquad D(z)=z(z-1)A(z).
 \]
-Empty products equal one. We have $0<a_1<\cdots<a_k<1$, and the limits
-$a_i\to i^2/(1+i^2)$ are distinct for fixed $d$. Define
+Empty products equal one. We have $0<a_1<\cdots<a_k<1$, for every $0<S<1$. Define
 \begin{equation}\label{eq:long}
  W(u)=\frac1{1-u^2},\qquad
  y(u)=\int_0^u\frac{\dd v}{(1-v^2)\sqrt{A(W(v))}},\qquad h=y(S).
@@ -503,8 +606,12 @@ $w(y)=W(u(y))$. From $du/dy=(1-u^2)\sqrt{A(w)}$ we get
 \begin{equation}\label{eq:w}
  w(0)=1,\qquad (w')^2=4D(w),\qquad w''(0)=2A(1)>0.
 \end{equation}
-In particular $h=S/\sqrt{A(1)}+O_d(S^3)$. Our walls will contain the
-disks $y=\pm h$, $|x|<h$.
+The coordinate
+\begin{equation}\label{eq:axial}
+   b=\artanh u(y),\qquad db=\sqrt{A(w)}\,dy,\qquad w=\cosh^2 b
+\end{equation}
+runs from $-\ell$ to $\ell$ between $y=-h$ and $y=h$.
+It is arclength on the central axis of the metric below.
 
 For $0<t<1$, substitution from \eqref{eq:long} yields
 \begin{align}
@@ -516,7 +623,7 @@ For $0<t<1$, substitution from \eqref{eq:long} yields
 \end{align}
 The choice \eqref{eq:nodes} is exactly the tuning condition
 \begin{equation}\label{eq:tune}
- \theta(a_i)=iS,\qquad I(a_i)=\frac{\pi r_i}{\sqrt{a_i(1-a_i)}} .
+ \theta(a_i)=\varphi_i,\qquad I(a_i)=\frac{\pi r_i}{\sqrt{a_i(1-a_i)}} .
 \end{equation}
 
 \subsection{Regular transverse coordinates}
@@ -526,7 +633,7 @@ For $a_i\le t<a_{i+1}$ let
  X_i(t)=\frac{1}{2\pi r_i}\int_{a_i}^t\frac{I(z)}{\sqrt{|A(z)|}}\dd z,
  \qquad |x_i|=X_i(t_i).
 \end{equation}
-The physical variables $x_i$, not the $t_i$, give our chart. Indeed,
+The $x_i$ remain regular coordinates through a turn. Indeed,
 with a signed variable $v_i$, the equivalent formulas are
 \begin{equation}\label{eq:regular}
  t_i=a_i+v_i^2,\qquad
@@ -546,12 +653,22 @@ coordinate. Put
  s_i=t_i(x_i)\ (i\le k),\quad s_d=w(y),\quad
  \Delta_i=\prod_{j\ne i}(s_i-s_j),\quad \sigma_i=(-1)^{d-i},\\
  G_i=\sigma_i\Delta_i=|\Delta_i|,\qquad
-                   g_N=\sum_{i=1}^d G_i\,dx_i^2 .
+                   g=g_{N,S}=\sum_{i=1}^d G_i\,dx_i^2 .
  \end{gathered}
 \end{equation}
 
-Here and below, uniformity as $N\to\infty$ is for fixed $d$. To justify
-a common neighborhood, view $S$ as a real parameter near zero. Dividing
+For fixed $N,S$ this defines an analytic positive metric on a neighborhood
+of the compact axis $x=0$, $|y|\le h$. We take a slightly larger closed
+interval in $y$ and a sufficiently small box in $x$ so that the spectral
+gaps are positive there. Coordinate reflections are isometries, so their
+common fixed axis for the transverse reflections is geodesic.
+
+\paragraph{The scale in \eqref{eq:balanced}.}
+Only for this family do we set $S=\pi/(2N)$, so
+$\varphi_i=iS$. We then write $g_N=g_{N,S}$. For fixed $d$,
+$a_i\to i^2/(1+i^2)$ with distinct limits and
+$h=S/\sqrt{A(1)}+O_d(S^3)$. To obtain a common neighborhood,
+view $S$ as a real parameter near zero in this family. Dividing
 the tangent in \eqref{eq:nodes} by $S$ removes its apparent degeneracy.
 Also $\pi r_i=2iS$ and
 \[
@@ -565,7 +682,7 @@ signed maps at zero are therefore finite and positive, including at $S=0$.
 Their even derivatives at zero vanish by oddness.
 The analytic implicit function theorem with parameter gives a common
 physical neighborhood, which we shrink so that $s_1<\cdots<s_d$ with
-uniform gaps and $t_i<a_{i+1}$. The metric is uniformly elliptic there;
+uniform gaps and $t_i<a_{i+1}$. The metric is uniformly elliptic there, and
 on a smaller fixed closed box all fixed-order derivatives are uniformly
 bounded. We use no uniform estimates as $d$ increases.
 
@@ -577,7 +694,7 @@ Keep $w$ and replace each $t_i$ by the nonconstant even solution
 \[
   \bar t_i(0)=a_i,\qquad \tfrac14(\bar t_i')^2=\sigma_i D(\bar t_i).
 \]
-The same inversion works: for $\bar t_i=a_i+v^2$ solve
+As before, for $\bar t_i=a_i+v^2$ solve
 $dv/dx_i=\sqrt{\bar t_i(1-\bar t_i)|A_i(\bar t_i)|}$.
 Use these profiles in \eqref{eq:metric} to obtain $\bar g$. In a regular
 chamber of the comparison profiles, denoting their values temporarily
@@ -595,7 +712,7 @@ Partial fractions give
  \sum_\lambda R_\lambda=1 .
 \]
 The last identity follows at infinity. At zero the two signs in the
-quotient agree; at each other pole exactly one more factor of $Q$ than
+quotient agree. At each other pole exactly one more factor of $Q$ than
 of $D'$ is negative. Thus $R_0>0$ and $R_\lambda<0$ for $\lambda>0$ in
 this strict chamber. The coordinates $Z_0=\sqrt{R_0}$ and
 $Z_\lambda=\sqrt{-R_\lambda}$ for $\lambda>0$ satisfy
@@ -612,7 +729,7 @@ Lorentzian ambient form restricted to this parametrization has entries
     \end{cases}
 \]
 For distinct indices subtract the two zero values of $Q/D$ and divide
-by their argument difference; for equal indices differentiate $Q/D$.
+by their argument difference. For equal indices differentiate $Q/D$.
 Since $Q'(s_i)=\Delta_i$, the induced metric is precisely $\bar g$.
 Positive definiteness gives a local isometry onto the unit hyperboloid.
 Its position vector is a timelike unit normal with derivative the
@@ -621,9 +738,9 @@ gives constant sectional curvature $-1$.
 
 This computation uses strict interlacing only. At a coordinate turn a
 residue can vanish, a pole can disappear, and an unsigned square root
-need not be differentiable. We extend the curvature identity, not the
-residue chart: the comparison metric in physical coordinates is analytic
-and nonsingular and the regular chambers are dense.
+need not be differentiable. The curvature identity extends by continuity
+since the regular chambers are dense and the comparison metric is analytic
+and nonsingular in physical coordinates.
 
 \subsection{Two-jets and the curvature operator}
 
@@ -640,24 +757,33 @@ $e_i\wedge e_j$, $i<j$, with entries
 Thus $\mathcal R(0,y)=-\id$ on \emph{all} bivectors, not just those
 containing $e_d$.
 
-Simultaneous reversal of the physical coordinates is an isometry; it
-sends each frame vector to minus the corresponding vector at the opposite
-point. It therefore preserves the matrix in the indicated frames. The
-linear Taylor term at the origin vanishes. Uniform bounds on the metric
-through order four and on its inverse bound the second derivatives of
-this matrix. Taylor's formula gives, for any fixed $C$,
+In fact the values, first and second derivatives just matched also
+give equality of the third derivatives at zero by evenness. Thus
+$t_i-\bar t_i=O(x_i^4)$ with the corresponding differentiated bounds.
+For fixed $N,S$ the products defining the metrics then give
+\begin{equation}\label{eq:tube}
+  |\partial^\gamma(g-\bar g)|\le C|x|^{4-|\gamma|}
+  \quad (|\gamma|\le3),\qquad
+  \|\mathcal R+\id\|_{\rm op}\le C|x|^2
+\end{equation}
+near the compact axis, uniformly for $|y|\le h$. Here $|x|$ is the
+Euclidean transverse norm. The second bound follows from smooth
+dependence of the curvature matrix on the two-jet of a positive metric.
+It controls oblique planes as well as coordinate planes.
+
+For \eqref{eq:balanced}, both inverse constructions have uniform bounds
+through order four on a fixed smaller box, by the parameter argument
+of Section~\ref{sec:metric}. Uniform ellipticity therefore gives
 \begin{equation}\label{eq:pinch}
  \sup_{|x|+|y|\le Ch}\|\mathcal R+\id\|_{\rm op}
-        \le C_d(C)h^2=O_{d,C}(N^{-2}).
+        \le C_d(C)h^2=O_{d,C}(N^{-2})
 \end{equation}
-For a unit simple bivector its curvature is the quadratic form of
-$\mathcal R$ on it. In particular \eqref{eq:pinch} controls oblique
-planes as well as coordinate planes.
+for each fixed $C$.
 
 \subsection{Why the curvature varies}
 
 Fix $i\le k$ and set the other transverse coordinates equal to zero.
-This surface is totally geodesic: a geodesic initially tangent to the
+This surface is totally geodesic. A geodesic initially tangent to the
 common fixed set of the coordinate reflections is fixed by uniqueness.
 Write $t=t_i$ and change the two variables separately by
 $dX=\sqrt{|A_i(t)|}\,dx_i$, $dY=\sqrt{A_i(w)}\,dy$. The induced metric
@@ -665,22 +791,22 @@ is $(w-t)(dX^2+dY^2)$. At matched values of $t,w$ the actual and
 comparison profiles satisfy
 \[
  p(t)=\tfrac14 t_X^2=\frac{(\pi r_i)^2(t-a_i)}{I(t)^2}
-      =\bar p(t)\left(\frac{iS}{\theta(t)}\right)^2,
+      =\bar p(t)\left(\frac{\varphi_i}{\theta(t)}\right)^2,
  \qquad \bar p(t)=t(1-t)(t-a_i).
 \]
 The longitudinal profile in $Y$ is unchanged. By \eqref{eq:tune} and
 $\theta'>0$,
 \[
  p(t)-\bar p(t)=-c_i(t-a_i)^2+O((t-a_i)^3),\qquad
- c_i=\frac{2a_i(1-a_i)\theta'(a_i)}{iS}>0 .
+ c_i=\frac{2a_i(1-a_i)\theta'(a_i)}{\varphi_i}>0 .
 \]
 For a metric $\lambda(dX^2+dY^2)$ the curvature is
 $-\Delta\log\lambda/(2\lambda)$, where $\Delta$ is the ordinary planar
 Laplacian. In $\partial_X^2\log(w-t)$ the two terms are
-$-2p'(t)/(w-t)$ and $-4p(t)/(w-t)^2$; the $Y$ terms cancel in the
+$-2p'(t)/(w-t)$ and $-4p(t)/(w-t)^2$. The $Y$ terms cancel in the
 comparison. At $y=0$ this gives
 \[
- K_{g_N}+1=\frac{(p-\bar p)'(t)}{(1-t)^2}
+ K_g+1=\frac{(p-\bar p)'(t)}{(1-t)^2}
            +\frac{2(p-\bar p)(t)}{(1-t)^3}
      =-\frac{2c_i(t-a_i)}{(1-a_i)^2}+O((t-a_i)^2).
 \]
@@ -689,31 +815,114 @@ origin, whereas it equals $-1$ on the axis.
 
 \section{Closing the two walls}\label{sec:closure}
 
-We now fix the boundary without changing the transverse disks. Throughout,
-$|x|$ denotes the Euclidean norm of the transverse coordinates. For a
-chosen $s>1$ put $\alpha=1/(s-1)$ and define
+We give two ways of closing the table. For the prescribed period and
+length the axis may be long, so the radius must vary in the physical
+coordinates. For the finite bounds in the appendix we retain a simpler
+radial cutoff on a short box.
+
+\subsection{Two convex functions along the axis}
+
+In the coordinates $(x,b)$ of \eqref{eq:axial} define
+\[
+   E_i(b)=|A_i(a_i)|(w-a_i),\qquad
+   T(x,b)=\sum_{i=1}^k E_i(b)x_i^2,\qquad w=\cosh^2 b .
+\]
+The form $T$ measures transverse displacement with the metric on the
+axis. A fixed Euclidean radius would not account for the change in that
+metric along a long flight.
+
+\begin{lemma}\label{lem:tube}
+On a sufficiently thin neighborhood of $x=0$, $|b|\le\ell$, the
+Hessians of $T$ and $b^2$ are positive semidefinite. The first is
+positive definite for $x\ne0$ and the second for $b\ne0$. Their sum is
+positive definite everywhere.
+\end{lemma}
+
+\begin{proof}
+All estimates are uniform on a slightly longer compact interval in $b$.
+Write $r=|x|$ and use primes for $b$-derivatives in this proof.
+By \eqref{eq:t} the diagonal metric has entries
+\[
+  g_{ii}=E_i+O(r^2),\qquad
+  g_{bb}=\prod_i\frac{w-t_i}{w-a_i}
+    =1-\sum_i B_i x_i^2+O(r^4),\qquad
+  B_i=\frac{a_i(1-a_i)|A_i(a_i)|}{w-a_i}.
+\]
+These are Taylor expansions in $x$ with analytic coefficients.
+In the Hessian of $T$, the transverse block, mixed column and last
+entry are respectively
+\[
+  2\operatorname{diag}(E_i)+O(r^2),\quad
+  (E_i' x_i)_i+O(r^3),\quad
+  \sum_i (E_i''-2B_i)x_i^2+O(r^4).
+\]
+Indeed $\Gamma^i_{ib}=E_i'/(2E_i)+O(r^2)$,
+$\Gamma^i_{bb}=B_i x_i/E_i+O(r^3)$ and $\Gamma^b_{bb}=O(r^2)$.
+In the Schur complement of the transverse block the coefficient of
+$x_i^2$ is
+\[
+      E_i''-2B_i-\frac{(E_i')^2}{2E_i}=2E_i ,
+\]
+using $w''=4w-2$ and $(w')^2=4w(w-1)$. Thus the complement is
+$2T+O(r^4)$, strictly positive off the axis in a thin tube.
+
+For $b^2$ the transverse block is diagonal with entries
+$b w' g_{ii}/((w-t_i)g_{bb})\ge c b^2$ since $b\sinh(2b)\ge2b^2$.
+The mixed column is $-b\,\partial_x\log g_{bb}=O(|b|r)$ and the last
+entry is $2+O(r^2)$. Eliminating the last entry costs at most
+$C b^2r^2$. At $b=0$ we have $\Hess_g(b^2)=2\,db\otimes db$, which
+also supplies the missing direction at the origin.
+\end{proof}
+
+\subsection{The domains}
+
+We use a smooth function $\chi$ vanishing on $z\le1$, with $\chi'>0$
+on $z>1$, $\chi''\ge0$ and $\chi(5)>1$. For exact order $s>1$ put
+$\alpha=1/(s-1)$ and take
 \begin{equation}\label{eq:cut}
  \chi(z)=\begin{cases}0,& z\le1,\\[2pt]
- \displaystyle\int_1^z(z-u)\exp\big(-(u-1)^{-\alpha}\big)\dd u,&z>1.
+ \displaystyle\int_1^z(z-u)\exp\big(-(u-1)^{-\alpha}\big)\dd u,&z>1 .
  \end{cases}
 \end{equation}
-Let
-\begin{equation}\label{eq:body}
- z=|x|^2/h^2,\qquad F(x,y)=y^2+h^2\chi(z),\qquad
-                        M_N=\{F\le h^2\} .
+Then $\chi'\le4$ on $[1,5]$ and integration over $[2,5]$ gives
+$\chi(5)\ge9/(2\exp(1))>1$.
+
+For fixed $N,S$ and small $\delta>0$ take
+\begin{equation}\label{eq:thin}
+      z=T/\delta^2,\qquad F=b^2+\ell^2\chi(z),\qquad M=\{F\le\ell^2\}.
 \end{equation}
-For $z>1$, $\chi'>0$, $\chi''>0$, and on $1\le z\le5$ we have $\chi'\le4$.
-Integrating just over $2\le u\le5$ shows $\chi(5)\ge9/(2\exp(1))>1$.
-Thus $|x|^2<5h^2$ and $|y|\le h$ on the body. For large $N$ the body
-lies strictly inside the common metric chart, and \eqref{eq:pinch} with
-$C=4$ applies even on an open neighborhood. It gives the asserted
-pinching and, in particular, strict negative curvature there.
+Here $|b|\le\ell$ and $T<5\delta^2$. Thus this domain fits inside
+the tube of Lemma~\ref{lem:tube}, and \eqref{eq:tube} gives
+$\sup_M |K+1|=O_{d,N,S}(\delta^2)$. The sharper estimate in
+Section~\ref{sec:curvature} on a coordinate slice shows nonconstancy
+on every such domain. At the level $F=\ell^2$,
+\[
+ \Hess_g F=\Hess_g(b^2)+\frac{\ell^2\chi'}{\delta^2}\Hess_g T
+          +\frac{\ell^2\chi''}{\delta^4}\,dT\otimes dT>0 .
+\]
+Indeed at $b=0$ one has $z>1$, so $x\ne0$ and $\chi'>0$.
+Also $b^2+T$ has positive definite Hessian on the whole domain.
+For every $|y|\le h$, the cylinder $|x|<R$ lies in $z<1$ if
+\[
+               R=\delta\Big/\sqrt{\max_i E_i(\ell)} .
+\]
+This follows from $E_i(b)\le E_i(\ell)$ and ensures that the two
+ends of the cylinder are part of the boundary.
+
+For \eqref{eq:balanced}, with $S=\pi/(2N)$, take \eqref{eq:cut} and
+\begin{equation}\label{eq:body}
+ z=|x|^2/h^2,\quad F=y^2+h^2\chi(z),\quad
+                 M_N=\{F\le h^2\},\quad R=h .
+\end{equation}
+Here $|x|^2<5h^2$ and $|y|\le h$. For large $N$, \eqref{eq:pinch}
+with $C=4$ applies even on a neighborhood. We verify convexity of
+this second choice separately below.
 
 \subsection{Regularity and topology}
 
 Here are the derivative bounds at the seam. For $t>0$ the disk about
 $t$ of radius $c_\alpha t$ admits a branch of $\zeta^{-\alpha}$ with
-$\Re(\zeta^{-\alpha})\ge c'_{\alpha} t^{-\alpha}$: choose $c_\alpha$
+$\Re(\zeta^{-\alpha})\ge c'_{\alpha} t^{-\alpha}$. Choose $c_\alpha$
 so the arguments, multiplied by $\alpha$, have absolute value below
 $\pi/3$. Cauchy's estimate gives
 \[
@@ -726,28 +935,27 @@ For fixed $n$ this tends to zero at zero. For $n\ge1$ we have
    =\left(\frac{n}{\alpha c'_\alpha\exp(1)}\right)^{n/\alpha}
    \le C^n(n!)^{1/\alpha} .
 \]
-Extension by zero is flat and $G^s$; integrating
+Extension by zero is flat and $G^s$. Integrating
 twice preserves this local bound for $\chi$.
 
-At $F=h^2$ the derivative in the position direction is
-$2y^2+2|x|^2\chi'(z)>0$. Every ray meets the level exactly once by
-monotonicity, growth and strict crossing. The level is a smooth radial
-graph with positive radial function $R(\omega)$. To see smooth ball
-topology also at zero, choose $0<b<\min R$ and a smooth nondecreasing
-function $\psi$ on $[0,1]$ vanishing near zero and equal to one near one.
-Map $r\omega$ to $[br+(R(\omega)-b)\psi(r)]\omega$. This is linear near
-zero and has positive radial derivative throughout.
+Both levels are regular radial graphs, in $(x,b)$ for \eqref{eq:thin}
+and $(x,y)$ for \eqref{eq:body}. In the first case
+$2E_i+bE_i'>0$, so the radial derivative of $T$ is positive for $x\ne0$.
+In the second case the radial derivative of $|x|^2$ has the same property.
+Thus along every ray the defining function grows to the level and
+crosses it with positive derivative. The domain is a smooth closed ball.
+Indeed if its radial function is $R_0(\omega)$, take
+$0<c<\min R_0$ and a smooth nondecreasing $\psi$ on $[0,1]$ vanishing
+near zero and equal to one near one. The map
+$r\omega\mapsto[cr+(R_0(\omega)-c)\psi(r)]\omega$ is linear near
+zero and has positive radial derivative elsewhere.
 
-Off $z=1$ the level is analytic by regularity. Near the seam the graphs
-are $y=\pm h\sqrt{1-\chi(z)}$, of class $G^s$. For clarity, the
-composition estimate used here follows by dividing the order-$n$ chain
-rule by $n!$. For outer order $m$ and inner orders $n_j\ge1$ summing to
-$n$, the factorial factor is bounded by
-$(m!\prod_j n_j!)^{s-1}\le(n!)^{s-1}$: the multinomial coefficient is
-at least $m!$ by ordering the $m$ labeled blocks. The number of ordered
-compositions and the dimension factors are at most exponential in $n$.
-The same bound for mixed derivatives follows by using the multilinear
-derivatives in the chain rule. This justifies both analytic compositions.
+The implicit closure proved in Section~\ref{sec:rigidity} gives $G^s$
+boundary. In local coordinates with transverse variables
+$\sqrt{E_i(b)}x_i/\delta$ in \eqref{eq:thin} or $x_i/h$ in
+\eqref{eq:body}, the squared transverse radius is $z$ and the normalized
+longitudinal height of the level is $\pm\sqrt{1-\chi(z)}$ near the seam.
+These changes of coordinates are analytic.
 
 In fact the order at the seam cannot be lowered. For small $u>0$, integrate
 in \eqref{eq:cut} over $[1+u/2,1+3u/4]$ to obtain
@@ -756,19 +964,35 @@ in \eqref{eq:cut} over $[1+u/2,1+3u/4]$ to obtain
 \]
 Along a radial line through the seam $u=z-1$ grows linearly to first order,
 and the height difference from the constant cap is flat but at least
-$h\chi(1+u)/2$. A flat $G^\sigma$ function with $1<\sigma<s$ is bounded
-near zero by $C\exp(-c|t|^{-1/(\sigma-1)})$: use Taylor's remainder
+$\chi(1+u)/2$ in normalized height. A flat $G^\sigma$ function with $1<\sigma<s$ is bounded
+near zero by $C\exp(-c|t|^{-1/(\sigma-1)})$. To see this, use Taylor's remainder
 $C^{n+1}(n!)^{\sigma-1}|t|^n$ with $n$ the integer part of a sufficiently
 small multiple of $|t|^{-1/(\sigma-1)}$. This contradicts the lower
 bound. The argument also applies to a transverse parameter line in any
 putative $G^\sigma$ parametrization, since $dz$ is nonzero on the
-boundary at the seam. Analyticity is impossible even by the identity
-principle: $y$ equals $h$ on an open cap of the connected boundary but
-equals $-h$ on the opposite cap.
+boundary at the seam. Analyticity is excluded also by constancy of
+the height on one open cap of the connected boundary.
 
-\subsection{Strict geodesic convexity and escape}
+For a general nonquasianalytic class $\CM$, choose a nonzero flat
+one-variable germ at zero. Reflect the argument if necessary to have
+nonzero values arbitrarily near zero on the right, and extend the
+right half by zero on the left. This preserves its derivative bounds.
+By rescaling the argument and multiplying by a reflected copy, one
+can make a nonnegative compactly supported function $f\in\CM$ on
+$[0,1]$ that is nonzero arbitrarily close to $0$ on the right.
+Explicitly, for the extended germ $a$ take
+$f(t)=a(ct)^2a(c(1-t))^2$ on $[0,1]$ with $c>0$ small and $a(c)\ne0$,
+and set it to zero elsewhere. Products belong to the class by composition
+with multiplication. Use $\chi''(z)=C f(z-1)$ with zero initial data
+at $1$ and $C$ large enough for $\chi(5)>1$. Integration preserves the
+bounds since $m_n$ is nondecreasing. We have $\chi'>0$ for every $z>1$.
+Applying \eqref{eq:thin} and implicit closure proves the stated boundary
+regularity. Its flat, nonconstant departure from the cap again excludes
+analyticity.
 
-Use coordinate matrix inequalities in this paragraph. The Christoffel
+\subsection{Convexity on the short box and escape}
+
+For \eqref{eq:body} we use coordinate matrix inequalities. The Christoffel
 symbols are $O_d(h)$ on the body, since the metric is even in every
 coordinate and has uniform derivative bounds. Set $Y=\Hess_g(y^2)$.
 For $i,j\le k$ the diagonal metric gives
@@ -787,8 +1011,8 @@ For a coordinate vector $V=(V_x,V_y)$, the other Hessian is
      -2\chi'\sum_{i\le k}x_i\Gamma^i[V,V]\\
  &\ge 2\chi'|V_x|^2-C h^2\chi'|V|^2 .
 \end{align*}
-On the boundary, either $|y|\ge h/2$ or $\chi(z)\ge3/4$; in the latter
-case $\chi'$ has a positive minimum on the relevant compact interval.
+On the boundary, either $|y|\ge h/2$ or $\chi(z)\ge3/4$. In the latter
+case convexity gives $\chi'(z)\ge\chi(z)/(z-1)\ge3/16$.
 The transverse block of $\Hess_g F$ is therefore bounded below by
 $c_2h^2\id$, the longitudinal entry by one, and the mixed block has norm
 $O_d(h^2)$. Eliminating the longitudinal entry subtracts only $O_d(h^4)$
@@ -800,16 +1024,21 @@ Consequently
 In particular the apparently planar walls are strictly convex in the
 ambient metric.
 
-Finally $\Psi=|x|^2+y^2$ satisfies $\Hess_g\Psi=2\id+O_d(h^2)\ge c g$
-throughout the table. Along any unreflected unit geodesic this gives
+For \eqref{eq:body}, $\Psi=|x|^2+y^2$ satisfies
+$\Hess_g\Psi=2\id+O_d(h^2)\ge c g$ throughout the table.
+For \eqref{eq:thin}, $\Psi=b^2+T$ satisfies the same lower bound by
+Lemma~\ref{lem:tube} and compactness, with a possibly different $c>0$.
+Along any unreflected unit geodesic this gives
 $(\Psi\circ\gamma)''\ge c>0$, incompatible with boundedness on an infinite
 time interval. This proves nontrapping, with no implication that a
 \emph{reflected} trajectory must escape.
 
 \section{Exact synchronization on an open set}\label{sec:sync}
 
-The goal is an identity on a set of dimension $2k$, not a periodic torus
-of dimension $k$. We first identify a set of regular oscillations. We
+In both domains of Section~\ref{sec:closure} the entire cylinder
+$|x|<R$, $-h<y<h$ lies in the interior, with its ends on the two caps.
+Our goal is an identity on a set of dimension $2k$, twice the dimension
+of a single invariant torus. We first identify a set of regular oscillations. We
 then compute a vector displacement in a lattice that itself depends on
 the oscillation parameters.
 
@@ -846,7 +1075,7 @@ only the sign of $p_d$ and hence preserves $P$.
 
 Choose the $b_i$ sufficiently close to $a_i$ that
 \begin{equation}\label{eq:fit}
-                          \sum_{i=1}^k X_i(b_i)^2<h^2 .
+                          \sum_{i=1}^k X_i(b_i)^2<R^2 .
 \end{equation}
 Such open intervals exist since $X_i(a_i)=0$. On our branch
 $a_i\le t_i<a_{i+1}$, all factors of $P(t_i)$ except $t_i-b_i$ have
@@ -866,8 +1095,8 @@ The longitudinal momentum satisfies $p_d^2=P(w)>0$ since $w\ge1>b_k$.
 Its sign is fixed during a flight, and $|\dot y|=\sqrt{P(w)}/G_d$ is
 bounded below by a positive constant on the allowed compact rectangle
 for fixed $P$. Until first hit the inequalities just established keep
-$|x|<h$, so the only possible hit is on the opposite cap. Equivalently,
-one may first follow the solution in the ambient chart: it cannot leave
+$|x|<R$, so the only possible hit is on the opposite cap. Equivalently,
+one may first follow the solution in the ambient chart. It cannot leave
 that rectangle through a transverse face, and it reaches the other wall
 in finite time. The hit is transverse. Reflection repeats the argument.
 This confines entire flights, not just their endpoints.
@@ -896,11 +1125,11 @@ Use the single-valued function
 off the disjoint intervals $[a_i,b_i]$, choosing each square root to
 approach one at infinity. At $t\in(a_i,b_i)$ the active ratio
 $1-(b_i-a_i)/(z-a_i)$ approaches the negative real axis from above
-when $z\to t$ from above; the other ratios have positive square roots
+when $z\to t$ from above. The other ratios have positive square roots
 there. Thus the upper and lower values are respectively
 $\pm\mathrm{i}\sqrt{\sigma_iP(t)/|A(t)|}$, with $\mathrm{i}^2=-1$.
 Apply Cauchy's formula to $F_P-1$ on a large disk with the cuts removed.
-The outer contribution tends to zero since $F_P-1=O(1/z)$; small circles
+The outer contribution tends to zero since $F_P-1=O(1/z)$. Small circles
 about the endpoints contribute $O(\sqrt{\delta})$ for radius $\delta$,
 by at worst an inverse square-root singularity. The upper edges of the
 inner boundaries run from left to right. Dividing the jump by
@@ -951,7 +1180,7 @@ $\delta$ inside each moving endpoint. The endpoint terms are
 $O(\sqrt\delta)$ and the derivative tails are $O(\sqrt\delta)$, locally
 uniformly in $c$ by simple turning and bounded endpoint derivatives.
 Passing to the limit justifies the differentiation. Reversing an arc
-reverses both $p_i$ and $dx_i$; thus the full circle gives twice the
+reverses both $p_i$ and $dx_i$. Thus the full circle gives twice the
 half-cycle gradient, whereas each orientation of a wall-to-wall flight
 gives the same single longitudinal gradient.
 
@@ -979,7 +1208,7 @@ unit intervals equals $\det[V_1,\ldots,V_k]$, so this determinant is
 nonzero. The periods make $\Phi$ well-defined. Its differential has
 the same everywhere invertible column matrix. The image is open and
 compact, hence all of the connected target. A compact local
-diffeomorphism is a finite covering: each fiber is discrete and compact,
+diffeomorphism is a finite covering. Each fiber is discrete and compact,
 and after taking disjoint inverse charts there are no further preimages
 nearby by compactness of their complement. The integral of the absolute
 Jacobian is the sheet number times the lattice covolume. By the fixed
@@ -996,7 +1225,7 @@ Along a flight, $\dot x_i=p_i/G_i$ implies, componentwise,
         \qquad 0\le\ell\le k-1 .
 \end{equation}
 Here the notation means evaluation along the lifted phase curve. The
-signs cancel because $G_i=\sigma_i\Delta_i$; the sum is the coefficient
+signs cancel because $G_i=\sigma_i\Delta_i$. The sum is the coefficient
 of $z^k$ in the interpolation of $z^\ell$. The equality extends across
 turns by regularity of the forms. Reflection does not move the transverse
 phase point. Integrating \eqref{eq:hamangle} and differentiating
@@ -1028,12 +1257,12 @@ on an oriented circle is $2J_i$, and the longitudinal contribution of a
 flight is $J_y$ on either leg. Consequently
 \begin{equation}\label{eq:length}
             L_{2N}=2N J_y+\sum_{i=1}^k 2iJ_i
-                   =4N\artanh S\longrightarrow 2\pi .
+                   =4N\artanh S=L .
 \end{equation}
 
 \begin{proof}[Completion of the proof of Theorem~\ref{thm:B}]
 Parametrize the lower section by the transverse position and momentum.
-For $|x|<h$ and $\sum_{i\le k} p_i^2/G_i<1$ these are $2k$ independent
+For $|x|<R$ and $\sum_{i\le k} p_i^2/G_i<1$ these are $2k$ independent
 coordinates $(x,p_1,\ldots,p_k)$. The inward normal momentum is
 \[
                p_d=\sqrt{G_d\left(1-\sum_{i\le k}p_i^2/G_i\right)} .
@@ -1048,125 +1277,450 @@ set obeys the confinement and return arguments. The corresponding upper
 cap set may be included as well. Flowing for a short positive interval
 also gives an open set of interior unit states by transversality. Together
 with Sections~\ref{sec:curvature} and~\ref{sec:closure}, this proves all
-assertions.
+assertions, including \eqref{eq:balanced} since $\artanh S\sim S$
+as $S\to0$.
 \end{proof}
 
-\section{A finite-distance obstruction in the wall metric}\label{sec:cap}
+\section{The converse and the cap obstruction}\label{sec:cap}
 
-The coordinate $y$ by itself obstructs analytic closure in the given
-chart. We now forget that coordinate as an ambient function and use only
-the intrinsic metric on the wall. The obstruction arises outside the
-small table, on an analytic continuation of a curvature function.
+\subsection{What a local return forces}
 
-\begin{proof}[Proof of Theorem~\ref{thm:C}]
-Take $d\ge3$ and an adjacent pair $i,j=i+1\le k$. In the wall $y=h$
-put all transverse coordinates other than $x_i,x_j$ equal to zero.
-This is a totally geodesic two-surface for the wall metric, by the
-coordinate reflections within the wall. Put $t=t_i(x_i)$, $u=t_j(x_j)$,
-$a=a_j$ and $w_*=w(h)$. Directly from \eqref{eq:metric} its metric is
-\begin{equation}\label{eq:wall}
- (u-t)\big(E(t)\,dx_i^2+E(u)\,dx_j^2\big),\qquad
- E(z)=(w_*-z)\prod_{m\le k,\ m\ne i,j}|z-a_m| .
-\end{equation}
-In particular the factors at the collision have the \emph{same} positive
-value $E(a)$. Along $x_j=0$ continue the formula with $x_i>0$, from
-$t=a_i$ toward $t=a$. The coordinate $X_i(t)$ of \eqref{eq:width} has
-a finite limit $x_*$ there: $I(a)$ is finite positive since $a<1$,
-and the singularity is a constant times $(a-t)^{-1/2}$ to leading order.
-Before the collision all nodes are separated and the continuation
-defines analytic wall metric germs along the axis. We need no extension
-of the actual billiard table to those points.
-
-Introduce conformal coordinates by $d\xi=\sqrt{E(t)}\,dx_i$,
-$d\eta=\sqrt{E(u)}\,dx_j$, taking $\xi=0$ at $x_i=x_*$ and $\eta=0$ at
-$x_j=0$. The profile near $x_*$ is analytic and even in $\xi$: substituting
-$t=a-v^2$ in the remaining inverse integral expresses $-\xi$ as an odd
-analytic function of $v$ with positive derivative at zero. The same
-argument for $u=a+v^2$ works in $\eta$. By \eqref{eq:t}, or the leading
-terms of these integrals,
-\begin{align*}
- a-t&=\alpha_0\xi^2+O(\xi^4),&
- \alpha_0&=\frac{(\pi r_i)^2|A'(a)|}{I(a)^2 E(a)},\\
- u-a&=\beta_0\eta^2+O(\eta^4),&
- \beta_0&=\frac{(\pi r_j)^2|A'(a)|}{I(a)^2 E(a)} .
-\end{align*}
-The conformal factor $\lambda=u-t$ thus has unequal quadratic
-coefficients: $\alpha_0/\beta_0=(r_i/r_j)^2\ne1$. On $\eta=0$,
-$\lambda=\alpha_0\xi^2+O(\xi^4)$,
-$\lambda_\xi=2\alpha_0\xi+O(\xi^3)$, $\lambda_\eta=0$ and
-$\Delta\lambda=2(\alpha_0+\beta_0)+O(\xi^2)$. Hence
+To see why the frequencies in our construction are distinct, we now
+start with the return map. Fix arbitrary $0<a_1<\cdots<a_k<1$ and
+$0<S<1$. Retain \eqref{eq:long} and \eqref{eq:metric}, but allow arbitrary
+analytic transverse profiles $t_i$ near zero satisfying
 \[
- \Delta\log\lambda=\frac{\Delta\lambda}{\lambda}
-      -\frac{|\nabla\lambda|^2}{\lambda^2}
-      =\frac{2(\beta_0/\alpha_0-1)}{\xi^2}+O(1),
+          t_i(0)=a_i,\qquad t_i'(0)=0,\qquad t_i''(0)>0 .
 \]
-where derivatives in this display are Euclidean. The sectional curvature
-of the tangent two-plane of the surface in the wall is its Gaussian
-curvature, since the surface is totally geodesic. It satisfies
-\begin{equation}\label{eq:blowup}
-            K(\xi,0)=-\frac{\Delta\log\lambda}{2\lambda}
-          =\frac{\alpha_0-\beta_0}{\alpha_0^2\xi^4}+O(\xi^{-2}).
+Assume the table agrees with the strip $-h\le y\le h$ near the closed
+central segment. Write $X_i(t)$ for \emph{half the distance in $x_i$}
+between the two inverse branches of $t_i$ near its minimum. For an
+even profile this is the positive inverse. The axial state $z_0$ is
+the inward normal at $x=0$, $y=-h$.
+
+\begin{result}[Inverse width law]\label{thm:D}
+In this model $B^q=\id$ as a germ at $z_0$ if and only if $q$ is even
+and there are positive integers $n_i$ such that, with $r_i=2n_i/q$,
+\begin{equation}\label{eq:inverse}
+       X_i(t)=\frac1{2\pi r_i}\int_{a_i}^t
+                  \frac{I(z)}{\sqrt{|A(z)|}}\dd z
+            \qquad (t>a_i\text{ sufficiently close to }a_i).
 \end{equation}
+Under these equivalent conditions, if the coordinate sectional
+curvatures at $(0,0)$ are all negative,
+then
+\[
+                 0<n_1<\cdots<n_k<q/2,\qquad q\ge 2d .
+\]
+Under the same germ identity, if $K_{id}(0)=-1$ for all $i\le k$,
+the nodes necessarily satisfy
+$\theta(a_i)=\pi r_i/2$. For $d\ge3$ the germ identity together with
+strict negativity of the coordinate sectional curvatures at $(0,0)$
+implies the cap obstruction of Theorem~\ref{thm:C}, even for
+asymmetric wells.
+\end{result}
 
-The axis $\eta=0$ is itself geodesic after reparametrization, being
-fixed by reflection in $x_j$. Its length to the collision is finite,
-since $\sqrt{\lambda(\xi,0)}=O(|\xi|)$. The tangent two-plane of the
-surface is parallel along the axis by total geodesy. Measured from an
-initial regular point on the cap, its sectional curvature is therefore
-an analytic function of arclength up to, but not including, some finite
-time $T_*$, and is unbounded as that time is approached.
+\begin{proof}[Proof of the width and curvature assertions]
+For all $b_i>a_i$ sufficiently close to $a_i$, the ovals of
+Section~\ref{sec:sync} are still confined. Indeed writing
+$t_i(x_i)-a_i=x_i^2\psi_i(x_i)$ with $\psi_i(0)>0$ gives an analytic
+signed coordinate $x_i\sqrt{\psi_i(x_i)}$. The two endpoints now need
+not be opposite. Define $J_i$ by integrating between them. For any
+function of $t_i$ the two branches together give the density
+$2X_i'(t)\,dt$. Thus \eqref{eq:inverse} implies \eqref{eq:Jchange}.
+The jump argument gives \eqref{eq:identity} for these $r_i$ and the
+lattice argument gives \eqref{eq:displace} unchanged. Hence all these
+states return after $q$ flights. They include open sets arbitrarily
+close to $z_0$ by the lower-section parametrization. The finitely many
+axial hits are transverse on analytic caps, so $B^q$ is analytic on a
+connected neighborhood of $z_0$. This proves the germ identity.
 
-An isometric embedding into the asserted manifold would be a local
-isometry, since the dimensions agree. Start the target geodesic and
-parallel plane with the transported initial data. Compactness gives
-completeness, and their sectional curvature is bounded and real analytic
-in arclength, by the analytic geodesic and parallel transport equations.
-The two curvature functions agree on the initial open segment by local
-isometry, so the one-variable identity theorem makes them agree all the
-way to $T_*$. This contradicts \eqref{eq:blowup}. The other cap is
-isometric by $y\mapsto-y$.
-\end{proof}
+Conversely, the axial flight alternates between distinct caps, so $q$
+is even. For small oscillations the products of ovals on the lower
+wall lie entirely in the identity neighborhood. Each winding $n_i$ is
+positive, since $dx_i/p_i$ evaluates to $1/G_i>0$ even at a turn.
+These integers are constant as the roots vary in a small product of
+intervals. For example, launch at $x=0$ with positive transverse
+momenta and compute the winding in the $(x_i,-p_i)$ plane about the
+origin, which the varying closed curves avoid. By \eqref{eq:exact}
+their common length equals that of the axial orbit, $2q\artanh S$.
+Integrating the momenta along each orbit gives
+\[
+             J_y+\sum_i (2n_i/q) J_i=2\artanh S .
+\]
 
-The proof detects unequal adjacent frequencies, not a general obstruction
-for arbitrary analytic wall metrics. In particular it uses two transverse
-directions and has no counterpart of this form when $d=2$.
+Let $\widetilde X_i$ be the right side of \eqref{eq:inverse} with these
+rates. The corresponding actions obey the same relation by
+Lemma~\ref{lem:action}, whose proof uses no tuning. Subtract and let
+$b_j\downarrow a_j$ for $j\ne i$. The other actions tend to zero and
+the $i$-th integral converges by the integrable square-root bounds at
+the endpoints. We obtain, for every small $b_i-a_i>0$,
+\[
+  \int_{a_i}^{b_i}\sqrt{b_i-t}\,\sqrt{|A_i(t)|}\,
+            \big(X_i'(t)-\widetilde X_i'(t)\big)\dd t=0 .
+\]
+Multiplying either derivative by $\sqrt{t-a_i}$ gives an analytic
+germ at $a_i$, by the signed coordinate above and the formula for
+$\widetilde X_i$. A nonzero difference would have one strict sign
+immediately to the right, contradicting this integral. This proves
+necessity. The midpoint of the two branches cancels, as in the
+one-dimensional Abel inverse problem \cite{ACMP}.
 
-\paragraph{Why not equalize the frequencies?}
-For this longitudinal profile there is a complementary sign constraint.
-Keep $0<S<1$ and distinct nodes $0<a_1<\cdots<a_k<1$, but temporarily
-choose arbitrary positive $r_i$ in \eqref{eq:width}, without imposing
-\eqref{eq:tune}. At the origin all first derivatives of the metric
-vanish. For $i<j\le k$, the sectional curvature of the ambient transverse
-coordinate plane there is
-\begin{align*}
- K_{ij}(0)
- &=-\frac{\partial_i^2G_j+\partial_j^2G_i}{2G_iG_j}\bigg|_0
-   =\frac{1}{a_j-a_i}\left(\frac{t_i''(0)}{2G_i(0)}
-                            -\frac{t_j''(0)}{2G_j(0)}\right),\\
- \frac{t_i''(0)}{2G_i(0)}
- &=\frac{(\pi r_i)^2}{(1-a_i)I(a_i)^2}
-   =\frac{(\pi r_i)^2 a_i}{4\theta(a_i)^2} .
-\end{align*}
-Indeed $\partial_i^2G_j(0)=G_j(0)t_i''(0)/(a_i-a_j)$ and
-$G_i(0)=(1-a_i)|A'(a_i)|$. Tuning makes the last quotient $a_i$,
-giving $K_{ij}(0)=-1$. In contrast, for $z=S\sqrt{t/(1-t)}$ we have
+For the curvature assertion put $s_i(0)=a_i$ for $i\le k$,
+$s_d(0)=1$ and $D_i^0=s_i''(0)/(2G_i(0))$. Inverting the leading term of
+\eqref{eq:inverse} yields
+\begin{equation}\label{eq:central}
+ D_d^0=1,\qquad
+ D_i^0=\frac{(\pi r_i)^2}{(1-a_i)I(a_i)^2}
+      =\frac{(\pi r_i)^2 a_i}{4\theta(a_i)^2}\quad (i\le k).
+\end{equation}
+Indeed $X_i(t)\sim\sqrt{2(t-a_i)/t_i''(0)}$. All first derivatives of
+the metric vanish at the center and
+$\partial_i^2G_j=G_j s_i''/(s_i-s_j)$ there for $i\ne j$. Hence for
+$i<j\le d$,
+\[
+ K_{ij}(0)=-\left.\frac{\partial_i^2G_j+\partial_j^2G_i}{2G_iG_j}\right|_0
+          =\frac{D_i^0-D_j^0}{s_j(0)-s_i(0)} .
+\]
+Negativity forces $D_1^0<\cdots<D_k^0<1$. For
+$z=S\sqrt{t/(1-t)}$ we have
 \[
         2t\theta'(t)=\frac{z}{1-t+tS^2}>z>\arctan z=\theta(t).
 \]
-Hence $t/\theta(t)^2$ is strictly decreasing. If $r_i=r_j$, the
-displayed divided difference gives $K_{ij}(0)>0$. Thus simply making
-these two frequencies equal would lose strict negative curvature even
-at the center. This calculation does not address other profiles.
+Thus $t/\theta(t)^2$ is strictly decreasing on $(0,1)$, with limit
+$4/\pi^2$ at $1$. By \eqref{eq:central}, the $r_i$ increase strictly
+and $r_i^2<D_i^0<1$. This proves the integer bound. Finally
+$K_{id}(0)=-1$ gives $D_i^0=a_i$, exactly the tuning equation.
+\end{proof}
+
+The central state itself always has period two. For each fixed $q$ a
+positive-measure set of $q$-fixed states in a sufficiently small
+neighborhood implies the germ identity, by analyticity of the local
+itinerary and the regular zero locus argument in Section~\ref{sec:rigidity}. At $q=2d$ negativity leaves only $n_i=i$, and the tuned examples
+realize this choice. The bound concerns the stated longitudinal profile
+and a local identity around the axial ray.
+
+\subsection{Curvature at a finite distance}
+
+The inverse law controls the difference of two branches. For an even
+well it determines either branch, and one can see a curvature pole
+directly. A shift of their midpoint might move the singularity to just
+one branch. To treat both at once, we recover a spectral coordinate
+from curvature along a geodesic and compare its two inverse derivatives.
+
+\begin{proof}[Proof of Theorem~\ref{thm:C} and the last assertion of Theorem~\ref{thm:D}]
+Assume the return law \eqref{eq:inverse} with $0<r_1<\cdots<r_k$.
+This holds for the examples by construction and under the last
+hypotheses of Theorem~\ref{thm:D} by the preceding proof.
+Take adjacent indices $i,j=i+1\le k$. In the wall $y=h$ set all
+transverse coordinates other than $x_i,x_j$ to zero. This gives a
+totally geodesic two-surface in the wall. Indeed the metric is diagonal
+and the normal derivatives of the retained coefficients vanish there
+since $t_m'(0)=0$ for every omitted index $m$. The same reasoning shows
+that the $x_i$-axis is a geodesic after reparametrization.
+
+Put $t=t_i(x_i)$, $u=t_j(x_j)$, $a=a_j$ and $w_*=w(h)$. The surface metric
+is
+\begin{equation}\label{eq:wall}
+ (u-t)\big(E(t)\,dx_i^2+E(u)\,dx_j^2\big),\qquad
+ E(z)=(w_*-z)\prod_{m\le k,\ m\ne i,j}|z-a_m|.
+\end{equation}
+In particular $E$ is positive analytic on $[a_i,a]$. Use conformal
+coordinates $d\xi=\sqrt{E(t)}\,dx_i$, $d\eta=\sqrt{E(u)}\,dx_j$
+centered at the origin. Put
+\[
+ \alpha_0=\frac{(\pi r_i)^2|A'(a)|}{I(a)^2E(a)},\qquad
+ \beta_0=\frac{(\pi r_j)^2|A'(a)|}{I(a)^2E(a)} .
+\]
+By the leading term of \eqref{eq:inverse} for the $j$-th well,
+$u=a+\beta_0\eta^2+O(\eta^3)$.
+
+Let $s$ be signed arclength along $\eta=0$ increasing with $x_i$ and
+vanishing at zero. Write $H(s)=a-t$ and $f=\sqrt H$, so $ds=f\,d\xi$.
+Denote by $K(s)$ the sectional curvature in the wall of the tangent
+plane of this surface. The plane is parallel along the axis by total
+geodesy. For $\lambda=u-t$, the two second derivatives of $\log\lambda$
+on the axis are $2ff''$ and $2\beta_0/f^2$, since
+$\partial_\xi=f\,d/ds$ there. The Gaussian curvature formula gives
+\begin{equation}\label{eq:capode}
+ K=-\frac{f''}{f}-\frac{\beta_0}{f^4},\qquad
+ 2HH''-(H')^2+4KH^2=-4\beta_0 .
+\end{equation}
+
+Suppose a local isometry near the center into a complete analytic target
+of the same dimension exists. Parallel transport of the initial plane
+along the target geodesic extends $K(s)$ analytically to all of $\R$.
+Differentiating \eqref{eq:capode} where $H>0$ gives the linear equation
+\[
+                   H^{\prime\prime\prime}+4KH'+2K'H=0 .
+\]
+Its solution with the initial data of $H$ extends analytically to all
+finite positive and negative times. Equation \eqref{eq:capode} in its
+polynomial form continues to hold, so at any zero of $H$ one has
+$|H'|=2\sqrt{\beta_0}$.
+
+The two inverse branches $s_-(t)<0<s_+(t)$ of $t=a-H(s)$ near its
+minimum satisfy
+\begin{equation}\label{eq:branchsum}
+ s_+'(t)-s_-'(t)
+  =2\sqrt{(a-t)E(t)}\,X_i'(t)
+  =\frac{I(t)\sqrt{(a-t)E(t)}}{\pi r_i\sqrt{|A(t)|}} .
+\end{equation}
+Continue the branches simultaneously while their derivatives keep
+opposite signs. The identity persists by analyticity. The right side
+is positive and bounded on every interval $[a_i+\epsilon,a)$,
+with limit $1/\sqrt{\alpha_0}$ at $a$. It bounds
+both absolute derivatives separately. Hence at any putative first
+stopping value in $(a_i,a]$ both branches have finite limits. Neither
+limit is a critical point of $a-H$, since then the corresponding inverse
+derivative would be unbounded. The inverse function theorem therefore
+continues both branches through $a$. There $H=0$ on each branch, so the
+left side tends to $1/\sqrt{\beta_0}$. This contradicts $r_i\ne r_j$.
+The lower cap has the same metric.
+\end{proof}
+
+For the even profiles of Theorem~\ref{thm:B}, $s_-=-s_+$ and
+\eqref{eq:branchsum} itself continues $s_+$ to a finite value $s_*$ at
+$t=a$, with derivative $1/(2\sqrt{\alpha_0})$. Indeed the simple zero
+of $A$ there cancels the numerator's square root. Thus
+$H=2\sqrt{\alpha_0}(s_*-s)+O((s_*-s)^2)$ and \eqref{eq:capode} yields
+\begin{equation}\label{eq:blowup}
+       K(s)=\frac{\alpha_0-\beta_0}{4\alpha_0(s_*-s)^2}
+                           +O\big((s_*-s)^{-1}\big).
+\end{equation}
+In dimension two the cap is an interval in arclength and has a local
+isometry into a circle. In higher dimensions equalizing two rates
+for this longitudinal profile would make $K_{ij}(0)>0$ by
+\eqref{eq:central}.
+
+\section{Equal windings and the even periods}\label{sec:equal}
+
+The jump identity uses the longitudinal motion only through its integral
+transform. By changing the density of axial arclength we can reverse
+the monotonicity that forced the winding numbers to be distinct.
+
+\begin{result}[Even periods in negative curvature]\label{thm:E}
+Fix $d\ge2$, $L>0$ and $s>1$. Among strictly convex nontrapping
+$d$-balls with analytic ambient metric of strictly negative sectional
+curvature and boundary of exact Gevrey order $s$, the even least periods
+realizable on a nonempty open set of length $L$ are precisely
+$4,6,8,\ldots$. The same list holds for boundary membership in any
+given nonquasianalytic class $\CM$.
+\end{result}
+
+\begin{proof}
+We first exclude an open set of period two. In such a ball any two
+interior points are joined by a unique interior geodesic segment.
+Indeed, from a fixed interior point restrict the exponential map to the
+star-shaped open domain of vectors whose segments stay in the interior.
+It is a local diffeomorphism by Jacobi convexity, and it is proper over
+the interior. To see properness, first exit times are finite and continuous
+on the unit sphere by nontrapping and Lemma~\ref{lem:tangent}. Thus the
+domain is bounded and vectors approaching its boundary have endpoints
+approaching the wall. The map is therefore a covering onto the connected
+interior, which is simply connected. Uniqueness extends to transverse
+boundary-to-boundary segments. Two distinct segments with the same
+endpoints could otherwise be perturbed to join the same nearby interior
+endpoints, by nonsingularity of the exponential map in an extension and
+transversality at both ends. Their compact middle parts stay interior.
+Consequently a two-flight return must retrace its first segment, and
+the incidence is normal. These states have empty interior.
+
+Now let $q=2N$, $N\ge2$, and take all $r_i=r=1/N$. Choose any distinct
+$0<a_1<\cdots<a_k\le1/2$ and write $m_i=1-a_i$. Use $v\in[-V,V]$
+as longitudinal parameter and set
+\begin{equation}\label{eq:newlong}
+ \begin{gathered}
+ c=1/20,\qquad V=100,\qquad w=1+v^2,\qquad
+ b=v-c\arctan v,\qquad D_0=\frac{db}{dv}=1-\frac{c}{1+v^2},\\
+ \ell=b(V),\qquad dy=\frac{db}{\sqrt{A(w)}},\qquad
+ y(0)=0,\qquad h=y(V).
+ \end{gathered}
+\end{equation}
+As before $b$ is arclength on the axis. Use \eqref{eq:width} and
+\eqref{eq:metric} with
+\[
+ I(t)=\int_{-V}^{V}\frac{D_0(v)}{1+v^2-t}\dd v,
+ \quad J(m)=\sqrt m\, I(1-m),\quad
+ C(m)=\frac{(\pi r)^2 m}{J(m)^2},\quad C_i=C(m_i).
+\]
+The profiles are even and analytic near zero by \eqref{eq:regular}, and
+$t_i''(0)=2C_i|A'(a_i)|$ by the first equality for $t_i''(0)$
+in \eqref{eq:t}.
+
+The key point is that $J$ is strictly increasing on $[1/2,1]$. Extending
+the integral to the real line and using partial fractions gives
+\[
+  J_\infty(m)=\pi\left(1-\frac{c}{1+\sqrt m}\right),\qquad
+  J_\infty'(m)=\frac{\pi c}{2\sqrt m(1+\sqrt m)^2}\ge\frac{\pi}{160}.
+\]
+The tails cost at most $2/V$ in value and $\sqrt2/V$ in derivative,
+since $|\partial_m(\sqrt m/(m+v^2))|\le1/(2\sqrt m\,v^2)$.
+Thus $J>0.94\pi$ and $J'>0$. In particular
+\begin{equation}\label{eq:rate}
+  C(m)/m\text{ is strictly decreasing},\qquad
+  C'(m)\le C(m)/m< 3/10 ,
+\end{equation}
+where the last bound uses $r\le1/2$.
+
+We verify all curvatures along the entire axis. In the following
+formulas primes on $w$ denote $b$-derivatives and $p_i=w-a_i=m_i+v^2$
+is a scalar gap, unrelated to the momenta in Section~\ref{sec:sync}.
+With $E_i=|A_i(a_i)|p_i$, the expansion in Lemma~\ref{lem:tube} now
+has $B_i=C_i|A_i(a_i)|/p_i$. At $x=0$ the curvature operator is
+diagonal on the coordinate bivectors, since the transverse sign changes
+give distinct characters on them. Its entries are
+\begin{align}
+ K_{id}&=\frac{C_i-P_i}{p_i^2},\qquad
+ P_i=\tfrac12 p_i w''-\tfrac14(w')^2,\label{eq:newvertical}\\
+ K_{ij}&=\frac1{p_i p_j}\left(
+  \frac{C_i p_j-C_j p_i}{a_j-a_i}-\frac{(w')^2}{4}\right)
+                \qquad (i<j\le k).\label{eq:newhorizontal}
+\end{align}
+Indeed on the totally geodesic $(x_i,b)$ surface the diagonal metric
+gives $K_{id}=-E_i''/(2E_i)+(E_i')^2/(4E_i^2)+B_i/E_i$.
+On $b=\mathrm{const}$ the intrinsic calculation of
+\eqref{eq:central} uses $C_i/p_i$ in place of $D_i^0$.
+The principal curvatures at the axis for normal $\partial_b$ are
+$w'/(2p_i)$, so the Gauss equation subtracts their product.
+
+Since $w'=2v/D_0$,
+\[
+ P_i=\frac{m_i}{D_0^2}
+       -\frac{2c(v^2+m_i)v^2}{D_0^3(1+v^2)^2}
+     \ge m_i-\frac{2c}{(1-c)^3}>\tfrac34 m_i .
+\]
+This gives $K_{id}<0$. The bracket in \eqref{eq:newhorizontal} at
+$v=0$ is negative by the strict decrease in \eqref{eq:rate}, since
+$m_i>m_j$. Its change from $v=0$ is
+\[
+ v^2\left(\frac{C_i-C_j}{m_i-m_j}-\frac1{D_0^2}\right)\le0
+\]
+by the derivative bound. Hence every sectional curvature is negative
+on a neighborhood of the compact axis.
+
+To close the table, use exactly \eqref{eq:thin}. In the proof of
+Lemma~\ref{lem:tube} the Schur coefficient of $x_i^2$ is now
+$-2E_i K_{id}$ by \eqref{eq:newvertical}, uniformly positive on the
+axis, and $bw'=2bv/D_0\ge2b^2$. Thus both Hessian conclusions, radial
+regularity, strict convexity and escape hold for small $\delta$.
+The same two cutoff choices give the claimed boundary classes.
+
+Finally \eqref{eq:jump} integrated against $db=\sqrt{A(w)}\,dy$
+gives $J_y+\sum_i r J_i=2\ell$. The confinement, period lattice and
+openness arguments in Section~\ref{sec:sync} apply verbatim, since the
+nodes remain separated, the longitudinal momentum never vanishes,
+and \eqref{eq:width} still gives \eqref{eq:Jchange}. Each flight
+advances by $1/(2N)$ in every period coordinate. The first return
+takes $2N$ flights with one circuit of each oval and length $4N\ell$.
+Multiplying the metric by $(L/(4N\ell))^2$ preserves the paths,
+reflections and curvature sign and gives length $L$.
+\end{proof}
+
+\subsection{A curvature condition forcing distinct windings}
+
+We close by showing that the contrast between the two profiles has
+a geometric explanation. In the separated model of
+Theorem~\ref{thm:D}, replace \eqref{eq:long} by any even analytic
+$w=w(b)\ge1$ on a neighborhood of $[-\ell,\ell]$, with $w(0)=1$.
+As in \eqref{eq:newlong} use $dy=db/\sqrt{A(w)}$, $y(0)=0$ and
+$h=y(\ell)$. Allow asymmetric transverse wells as in Theorem~\ref{thm:D}.
+Write $K_{id}(b)$ for the coordinate curvatures on the axis.
+
+\begin{result}[Pinching in the separated model]\label{thm:F}
+Suppose $B^q=\id$ near the axial state, $K_{ij}(0)<0$ for $i<j\le k$,
+and $K_{id}(b)<0$ for every $i\le k$ and $|b|\le\ell$.
+If
+\begin{equation}\label{eq:ratio}
+ 0<\kappa_-\le -K_{kd}(b)\le\kappa_+,\qquad
+ \kappa_+/\kappa_-\le 1/(\pi-3),
+\end{equation}
+then the winding numbers $n_i$ on the transverse ovals during $q$
+flights satisfy $0<n_1<\cdots<n_k<q/2$. In particular $q\ge2d$.
+The period bound is attained. The ratio in \eqref{eq:ratio} is a
+sufficient condition.
+\end{result}
+
+\begin{proof}
+The width argument in Theorem~\ref{thm:D} uses only
+$I(t)=\int_{-\ell}^{\ell}db/(w(b)-t)$, with $2\ell$ as the constant
+in \eqref{eq:identity}. Thus \eqref{eq:inverse} holds for
+$r_i=2n_i/q$. Write
+\[
+ m_i=1-a_i,\quad C_i=\frac{(\pi r_i)^2}{I(a_i)^2},\quad
+ D_i=\frac{C_i}{m_i},\qquad J(m)=\sqrt m\,I(1-m).
+\]
+The leading width coefficient gives $t_i''(0)=2C_i|A'(a_i)|$.
+Consequently \eqref{eq:newvertical} and \eqref{eq:newhorizontal}
+hold with gaps $p_i=w-a_i$, since they use only transverse two-jets.
+In particular $D_1<\cdots<D_k$ by the horizontal curvatures at zero.
+As $\pi r_i=\sqrt{D_i}\,J(m_i)$, it suffices for ordering to show
+that $J$ decreases for $m_k\le m\le m_1$.
+
+Put $x=w-1$. By \eqref{eq:newvertical}, $w''>0$, so $x$ increases
+from zero on the positive half-axis. Write $g(x)=(w')^2/4$ there and
+$\kappa_i(x)=-K_{id}(b)$. Then $g'=w''/2$ and
+\[
+ \left(\frac{g}{m_i+x}\right)'=
+          \frac{C_i}{(m_i+x)^2}+\kappa_i(x),\qquad
+ F(x):=\frac{g(x)}x=D_i+(m_i+x)\frac1x\int_0^x\kappa_i(u)\dd u .
+\]
+This follows by integration from $g(0)=0$. In particular $F>D_i$, so
+with $X=w(\ell)-1$,
+\[
+ I(a_i)=\int_0^X\frac{dx}{(m_i+x)\sqrt{xF(x)}}
+    <\frac{\pi}{\sqrt{m_iD_i}} .
+\]
+Hence $r_i<1$ for each $i$.
+
+For the monotonicity, differentiate the last integral with $m$ in place
+of $m_i$ after multiplying by $\sqrt m$. The singularity at zero is
+integrable locally uniformly in $m>0$. Substituting $x=mt^2$ gives
+\[
+ 2m J'(m)=2\int_0^{\sqrt{X/m}}\frac{t^2-1}{(1+t^2)^2}
+                           \frac{dt}{\sqrt{F(mt^2)}} .
+\]
+If $X\le m$ the sign is immediate. Otherwise pair $t<1$ with $1/t$.
+In the negative part use the upper bound on $F$ from \eqref{eq:ratio},
+and in the positive part use the lower bound and extend the resulting
+majorant to infinity. With $u=m_k\le m$, $D=D_k$ and
+$\rho=\kappa_+/\kappa_-$ put
+\[
+ U=D+\kappa_+(u+mt^2),\quad V=D+\kappa_-(u+m/t^2),\quad
+ W(t)=\frac{1-t^2}{(1+t^2)^2}.
+\]
+The inversion preserves the absolute weight, giving
+\[
+ m J'(m)<\int_0^1 W(t)\big(V^{-1/2}-U^{-1/2}\big)\dd t .
+\]
+Since $(u+mt^2)/(u+m/t^2)\le t^2$ on $(0,1)$, rationalization gives
+\[
+ V^{-1/2}-U^{-1/2}
+   =\frac{U/V-1}{\sqrt U(1+\sqrt{U/V})}
+   \le (\rho t^2-1)\,
+     \underbrace{\frac{1-D/V}{\sqrt U(1+\sqrt{U/V})}}_{P(t)} .
+\]
+The positive factor $P$ decreases, since $U$ increases and $V$ decreases.
+On either side of $t=1/\sqrt\rho$ the product is bounded above by
+$(\rho t^2-1)P(1/\sqrt\rho)$. Finally
+\[
+ \int_0^1 W(t)\dd t=\tfrac12,\qquad
+ \int_0^1 t^2 W(t)\dd t=\tfrac12(\pi-3),
+\]
+by $W=(t/(1+t^2))'$. This proves $J'<0$ under \eqref{eq:ratio}.
+The integer conclusion follows as in Theorem~\ref{thm:D}.
+For $N=d$ the examples of Theorem~\ref{thm:B} have all axial
+curvatures equal to $-1$ and a germ identity by Theorem~\ref{thm:D}.
+\end{proof}
 
 \appendix
 \section{Finite-parameter bounds and reproducibility}\label{app:cert}
 
-The proofs above are independent of computation. We give explicit
-bounds for some finite parameters, both to exhibit the scale of an
-example and to separate the rational checks in \texttt{verify.py} from
-its floating-point tests. In this appendix $s=2$ in \eqref{eq:cut}
-and $d\in\{2,3,4\}$. The analytic estimates for the metric itself are
-independent of this choice of cutoff.
+The rational bounds in this appendix concern \eqref{eq:body} with
+$S=\pi/(2N)$, $\varphi_i=iS$, $s=2$ and $d\in\{2,3,4\}$.
+The estimates for the metric itself are independent of the cutoff.
+We give the derivation before describing the separate floating-point
+tests in \texttt{verify.py}.
 
 \subsection{A curvature identity at matched spectral values}
 
@@ -1187,7 +1741,7 @@ These skew forms satisfy $d(H_i\,dx_i)+\sum_j\omega_{ij}\wedge
                          =\beta_{im}\beta_{mj} .
 \]
 Thus in $d\omega_{ij}+\sum_m\omega_{im}\wedge\omega_{mj}$ the terms
-involving a third index cancel; no term involves four distinct indices.
+involving a third index cancel. No term involves four distinct indices.
 The curvature operator is diagonal in this bivector frame, a property
 not automatic for diagonal metrics. Its entries are
 \[
@@ -1312,8 +1866,8 @@ $L_m G_i^+/(G_m^-g_{im})$ for $m<d$, $m\ne i$. For $i\ne j$ the bound is
        |(C_x)_{ij}|\le 5H_*\frac{\mathbf1_{i<d}L_j+\mathbf1_{j<d}L_i}{g_{ij}},
 \]
 since $2|x_ix_j|\le5H_*$, also when one coordinate is $y$ because
-$2\sqrt5<5$. The maximum absolute row sum bounds the operator norm;
-the rational check gives $\|C_x\|_{\rm op}<1/4$.
+$2\sqrt5<5$. The maximum absolute row sum bounds the operator norm.
+The rational check gives $\|C_x\|_{\rm op}<1/4$.
 
 For $Y$ in \eqref{eq:vertical}, $yw'\ge2(1-U^2)A_-y^2$ follows by
 integrating the lower bound for $du/dy$. Thus for $i<d$,
@@ -1330,8 +1884,8 @@ of the transverse block of $Y-dy\otimes dy$ is positive if
 since the cost of that block is $\sum_{i<d}Y_{id}^2/Y_{ii}$. This strict
 test holds in all nine cases. At $y=0$, $Y=2\,dy\otimes dy$. Adding
 $2\chi'\id_x-\chi' C_x$ and the nonnegative rank-one Hessian term gives
-positive definiteness on the level: if $\chi'>0$, use $\chi'\le4$ and
-$\|C_x\|_{\rm op}<1/4$; if $\chi'=0$, then $|y|=h$. Taking slope one
+positive definiteness on the level. If $\chi'>0$, use $\chi'\le4$ and
+$\|C_x\|_{\rm op}<1/4$. If $\chi'=0$, then $|y|=h$. Taking slope one
 and second derivative zero gives positivity of $\Hess_g\Psi$ everywhere.
 
 In dimension three one can use the explicit open parameter box
@@ -1354,7 +1908,7 @@ and using \eqref{eq:tune} gives the rational test
 This verifies confinement for every phase at each of the three stated
 values of $N$ without relying on points sampled along a trajectory.
 
-\subsection{Numerical checks, not used in the proofs}
+\subsection{Numerical checks}
 
 The separate tensor routine differentiates the products $G_i$ twice
 and builds the entire curvature matrix without imposing diagonality.
@@ -1417,28 +1971,56 @@ distance we report the final value and the minimum over earlier
 positive hits. We compare elapsed time with \eqref{eq:length} and repeat
 the first launch with smaller steps and, separately, with the first
 transverse rate increased by one percent. These floating-point checks
-do not prove confinement, return or least period; the proofs are in
+do not prove confinement, return or least period. The proofs are in
 Section~\ref{sec:sync}.
 
-\paragraph{Author contributions and use of AI.} Qian Peng and Peiwei Wu conceived the project, designed the research strategy, and supervised the verification and manuscript preparation. Large language models (Antigravity) were used as research assistants for proof exploration, computational verification scripts, and LaTeX drafting; all mathematical arguments and final claims were reviewed and verified by the authors.
+The script also samples \eqref{eq:thin} with $N=d=2,3,4$ and
+$S=0.42,0.72$. It evaluates the two Hessians of Lemma~\ref{lem:tube}
+in physical coordinates, compares curvature defects at two radii
+and checks the action and gradient quadratures at these parameters.
+For \eqref{eq:newlong} it compares the two axial curvature formulas
+with the full tensor at five longitudinal parameters for $d=2,3,4,6$
+and $N=2,3$. These are numerical checks only. The proofs of
+Theorems~\ref{thm:A}--\ref{thm:F} require no computation.
 
+\paragraph{Author contributions and use of AI.} Qian Peng and Peiwei Wu conceived the project, designed the research strategy, and supervised the verification and manuscript preparation. Large language models (Antigravity and Codex) were used as research assistants for proof exploration, computational verification scripts, and LaTeX drafting; all mathematical arguments and final claims were reviewed and verified by the authors.
+
+\clearpage
 \pdfbookmark[1]{References}{references}
 \begingroup
 \small
 \begin{thebibliography}{9}
 \setlength{\itemsep}{3pt}
+\bibitem{ACMP}
+M. Asorey, J.~F. Cari\~nena, G. Marmo and A. Perelomov,
+Isoperiodic classical systems and their quantum counterparts,
+\emph{Ann. Physics} \textbf{322} (2007), no.~6, 1444--1465.
+\doi{10.1016/j.aop.2006.07.003}.
+
+\bibitem{CR}
+P.~S. Casas and R. Ram\'irez-Ros,
+The frequency map for billiards inside ellipsoids,
+\emph{SIAM J. Appl. Dyn. Syst.} \textbf{10} (2011), no.~1, 278--324.
+\doi{10.1137/10079389X}.
+
+\bibitem{DR}
+V. Dragovi\'c and M. Radnovi\'c,
+Periodic ellipsoidal billiard trajectories and extremal polynomials,
+\emph{Commun. Math. Phys.} \textbf{372} (2019), no.~1, 183--211.
+\doi{10.1007/s00220-019-03552-y}.
+
 \bibitem{Ivrii}
 V.~Ya. Ivrii,
 Second term of the spectral asymptotic expansion of the Laplace--Beltrami
 operator on manifolds with boundary,
-\emph{Functional Analysis and Its Applications} \textbf{14} (1980), 98--106.
+\emph{Functional Analysis and Its Applications} \textbf{14} (1980), no.~2, 98--106.
 \doi{10.1007/BF01086550}.
 
 \bibitem{NS}
 M. Novitskii and Yu. Safarov,
 Periodic points of quasianalytic Hamiltonian billiards,
 preprint (12 October 2001),
-\href{https://arxiv.org/abs/math/0110134v1}{\texttt{arXiv:math/0110134}}.
+\href{https://arxiv.org/abs/math/0110134}{\texttt{arXiv:math/0110134}}.
 
 \bibitem{PW}
 Q. Peng and P. Wu,
@@ -1448,7 +2030,7 @@ Zenodo preprint (2026), \doi{10.5281/zenodo.25392937}.
 \bibitem{PT}
 G. Popov and P. Topalov,
 On the integral geometry of Liouville billiard tables,
-\emph{Communications in Mathematical Physics} \textbf{303} (2011), 721--759.
+\emph{Communications in Mathematical Physics} \textbf{303} (2011), no.~3, 721--759.
 \doi{10.1007/s00220-011-1223-z}.
 
 \bibitem{SV}
